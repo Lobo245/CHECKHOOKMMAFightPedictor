@@ -581,8 +581,10 @@ export default function App() {
 
     if (hoursDelta === 0 || hoursDelta % 168 === 0) {
       fetch(`/api/ufc/athletes-weekly-sync?timestamp=${encodeURIComponent(syncTimestampIso)}`)
-        .then((r) => r.json())
-        .then((d) => applySyncedRecords(d?.syncedAthletes))
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (d?.syncedAthletes) applySyncedRecords(d.syncedAthletes);
+        })
         .catch(() => {});
     }
 
@@ -591,8 +593,10 @@ export default function App() {
 
   useEffect(() => {
     fetch('/api/ultimatefightingstats/fighters')
-      .then((r) => r.json())
-      .then((d) => applySyncedRecords(d?.fighters))
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d?.fighters) applySyncedRecords(d.fighters);
+      })
       .catch(() => {});
 
     const timer = setInterval(() => {
