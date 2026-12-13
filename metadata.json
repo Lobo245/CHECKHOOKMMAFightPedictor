@@ -1,0 +1,8 @@
+{
+  "name": "CHECKHOOK — MMA Fight Outcome Prediction Studio",
+  "description": "Quantitative MMA fight outcome prediction and Monte Carlo simulation engine powered by 16 striking, grappling, damage, and stylistic matchup metrics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

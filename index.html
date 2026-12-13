@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      (function () {
+        try {
+          var currentFetch = typeof window.fetch === 'function' ? window.fetch.bind(window) : undefined;
+          var descriptor = {
+            configurable: true,
+            enumerable: true,
+            get: function () {
+              return currentFetch;
+            },
+            set: function (nextFetch) {
+              currentFetch = nextFetch;
+            },
+          };
+          if (typeof Window !== 'undefined' && Window.prototype) {
+            try {
+              Object.defineProperty(Window.prototype, 'fetch', descriptor);
+            } catch (_) {}
+          }
+          Object.defineProperty(window, 'fetch', descriptor);
+        } catch (e) {
+          // Ignore if environment locks property descriptor
+        }
+        window.addEventListener(
+          'error',
+          function (event) {
+            if (
+              (event && event.filename && event.filename.indexOf('chrome-extension://') === 0) ||
+              (event && event.message && event.message.indexOf('Cannot set property fetch') !== -1)
+            ) {
+              event.stopImmediatePropagation();
+              event.preventDefault();
+            }
+          },
+          true
+        );
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f1012" />
+    <link rel="icon" type="image/png" href="/CHECKHOOK.png" />
+    <link rel="apple-touch-icon" href="/CHECKHOOK.png" />
+    <title>CHECKHOOK — MMA Fight Outcome Prediction Studio</title>
+    <meta name="description" content="Quantitative MMA fight outcome prediction and Monte Carlo simulation engine powered by 16 striking, grappling, damage, and stylistic matchup metrics." />
+    <meta property="og:site_name" content="CHECKHOOK" />
+    <meta property="og:title" content="CHECKHOOK — MMA Fight Outcome Prediction Studio" />
+    <meta property="og:description" content="Quantitative MMA fight outcome prediction and Monte Carlo simulation engine powered by 16 striking, grappling, damage, and stylistic matchup metrics." />
+    <meta property="og:image" content="/CHECKHOOK.png" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CHECKHOOK — MMA Fight Outcome Prediction Studio" />
+    <meta name="twitter:description" content="Quantitative MMA fight outcome prediction and Monte Carlo simulation engine powered by 16 striking, grappling, damage, and stylistic matchup metrics." />
+    <meta name="twitter:image" content="/CHECKHOOK.png" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "CHECKHOOK — MMA Fight Outcome Prediction Studio",
+      "applicationCategory": "SportsApplication",
+      "operatingSystem": "All",
+      "description": "Quantitative MMA fight outcome prediction and Monte Carlo simulation engine powered by 16 striking, grappling, damage, and stylistic matchup metrics.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-[#0f1012] text-[#e2e8f0] antialiased selection:bg-[#ff3e3e] selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
