@@ -3,6 +3,7 @@ import { MENS_WEIGHT_CLASSES, WMMA_WEIGHT_CLASSES, formatSecondsToMMSS } from '.
 import { getDivisionRankSortOrder } from '../data/ufcOfficialRankings';
 import { FighterProfile, WeightClass } from '../types/mma';
 import { FighterAvatar } from './FighterAvatar';
+import { AutoFitContainer } from './AutoFit';
 import { Search } from 'lucide-react';
 
 interface FighterRosterTableProps {
@@ -83,9 +84,9 @@ export const FighterRosterTable: React.FC<FighterRosterTableProps> = ({
     });
 
   return (
-    <section id="fighter-roster" className="bg-[#1a1c1e] border border-[#e2e8f0]/10 p-6 space-y-5">
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#e2e8f0]/10">
-        <div>
+    <section id="fighter-roster" className="bg-[#1a1c1e] border border-[#e2e8f0]/10 p-6 space-y-5 min-w-0 overflow-hidden">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#e2e8f0]/10 min-w-0">
+        <div className="min-w-0">
           <div className="label-mono text-[#ff3e3e]">
             Active UFC Roster · 11 Divisions (Men&apos;s &amp; WMMA)
           </div>
@@ -97,14 +98,14 @@ export const FighterRosterTable: React.FC<FighterRosterTableProps> = ({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2.5 min-w-0">
           <button
             type="button"
             onClick={() => {
               setFilter2026Only(!filter2026Only);
               setVisibleCount(50);
             }}
-            className={`px-3 py-2 text-xs font-mono uppercase tracking-wider transition-colors cursor-pointer border ${
+            className={`px-3 py-2 text-xs font-mono uppercase tracking-wider transition-colors cursor-pointer border max-w-full ${
               filter2026Only
                 ? 'bg-cyan-500/20 text-cyan-300 border-cyan-400/50 font-bold'
                 : 'bg-[#0f1012] text-[#e2e8f0]/70 border-[#e2e8f0]/15 hover:text-white hover:border-[#e2e8f0]/40'
@@ -112,7 +113,7 @@ export const FighterRosterTable: React.FC<FighterRosterTableProps> = ({
           >
             {filter2026Only ? `✓ 2026 Active Fought (${fought2026Count})` : `⚡ Fought in 2026 (${fought2026Count})`}
           </button>
-          <div className="relative">
+          <div className="relative flex-1 sm:flex-initial min-w-0 max-w-full">
             <Search className="w-3.5 h-3.5 text-[#e2e8f0]/50 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
@@ -122,88 +123,100 @@ export const FighterRosterTable: React.FC<FighterRosterTableProps> = ({
                 setVisibleCount(50);
               }}
               placeholder="Search active fighter, 2026, DQ, opponent, gym..."
-              className="pl-8 pr-3 py-2 text-xs font-mono bg-[#0f1012] border border-[#e2e8f0]/15 text-[#e2e8f0] placeholder:text-[#e2e8f0]/40 focus:outline-none focus:border-[#ff3e3e] w-72"
+              className="pl-8 pr-3 py-2 text-xs font-mono bg-[#0f1012] border border-[#e2e8f0]/15 text-[#e2e8f0] placeholder:text-[#e2e8f0]/40 focus:outline-none focus:border-[#ff3e3e] w-full sm:w-72 max-w-full"
             />
           </div>
         </div>
       </div>
 
       {/* Weight Class Filter Tabs & Count Indicator */}
-      <div className="space-y-2">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-1 p-1 bg-[#0f1012] border border-[#e2e8f0]/10">
-            {(['All', 'All Mens', 'All WMMA', ...MENS_WEIGHT_CLASSES] as const).map((wc) => (
-              <button
-                key={wc}
-                type="button"
-                onClick={() => {
-                  setSelectedWeight(wc);
-                  setVisibleCount(50);
-                }}
-                className={`px-2.5 py-1.5 text-[11px] font-mono uppercase tracking-wider transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  selectedWeight === wc
-                    ? 'bg-[#ff3e3e] text-[#0f1012] font-bold'
-                    : 'text-[#e2e8f0]/60 hover:text-white'
-                }`}
-              >
-                {wc === 'All'
-                  ? 'All 11 Divisions'
-                  : wc === 'All Mens'
-                  ? "All Men's (8)"
-                  : wc === 'All WMMA'
-                  ? 'All WMMA (3)'
-                  : wc.split(' (')[0]}
-              </button>
-            ))}
+      <div className="space-y-2 min-w-0">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 min-w-0">
+          <div className="flex-1 min-w-0 max-w-full p-1 bg-[#0f1012] border border-[#e2e8f0]/10">
+            <AutoFitContainer baseFontPx={11} minFontPx={7.5} fitKey={selectedWeight}>
+              <div className="flex flex-wrap items-center gap-[0.25em]">
+                {(['All', 'All Mens', 'All WMMA', ...MENS_WEIGHT_CLASSES] as const).map((wc) => (
+                  <button
+                    key={wc}
+                    type="button"
+                    onClick={() => {
+                      setSelectedWeight(wc);
+                      setVisibleCount(50);
+                    }}
+                    className={`px-[0.65em] py-[0.4em] text-[1em] font-mono uppercase tracking-wider transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      selectedWeight === wc
+                        ? 'bg-[#ff3e3e] text-[#0f1012] font-bold'
+                        : 'text-[#e2e8f0]/60 hover:text-white'
+                    }`}
+                  >
+                    {wc === 'All'
+                      ? 'All 11 Divisions'
+                      : wc === 'All Mens'
+                      ? "All Men's (8)"
+                      : wc === 'All WMMA'
+                      ? 'All WMMA (3)'
+                      : wc.split(' (')[0]}
+                  </button>
+                ))}
+              </div>
+            </AutoFitContainer>
           </div>
-          <div className="label-mono self-end sm:self-center">
+          <div className="label-mono self-end sm:self-center shrink-0">
             Showing <span className="text-[#ff3e3e] font-bold">{Math.min(visibleCount, filteredRoster.length)}</span> of <span className="text-[#e2e8f0] font-bold">{filteredRoster.length}</span> active fighters
           </div>
         </div>
 
         {/* Dedicated WMMA Weight Classes Row */}
-        <div className="flex flex-wrap items-center gap-1.5 p-1.5 bg-[#0f1012] border border-[#e2e8f0]/10">
-          <span className="px-2 text-[10px] font-mono uppercase tracking-wider text-[#ff3e3e] font-bold">
-            WMMA Weight Classes:
-          </span>
-          {WMMA_WEIGHT_CLASSES.map((wc) => (
-            <button
-              key={wc}
-              type="button"
-              onClick={() => {
-                setSelectedWeight(wc);
-                setVisibleCount(50);
-              }}
-              className={`px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                selectedWeight === wc
-                  ? 'bg-[#ff3e3e] text-[#0f1012] font-bold'
-                  : 'bg-[#1a1c1e] text-[#e2e8f0]/75 hover:text-white border border-[#e2e8f0]/10'
-              }`}
-            >
-              {wc}
-            </button>
-          ))}
+        <div className="p-1.5 bg-[#0f1012] border border-[#e2e8f0]/10 min-w-0 max-w-full">
+          <AutoFitContainer baseFontPx={11} minFontPx={7.5} fitKey={`wmma-${selectedWeight}`}>
+            <div className="flex flex-wrap items-center gap-[0.35em]">
+              <span className="px-[0.5em] text-[0.92em] font-mono uppercase tracking-wider text-[#ff3e3e] font-bold">
+                WMMA Weight Classes:
+              </span>
+              {WMMA_WEIGHT_CLASSES.map((wc) => (
+                <button
+                  key={wc}
+                  type="button"
+                  onClick={() => {
+                    setSelectedWeight(wc);
+                    setVisibleCount(50);
+                  }}
+                  className={`px-[0.65em] py-[0.3em] text-[1em] font-mono uppercase tracking-wider transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    selectedWeight === wc
+                      ? 'bg-[#ff3e3e] text-[#0f1012] font-bold'
+                      : 'bg-[#1a1c1e] text-[#e2e8f0]/75 hover:text-white border border-[#e2e8f0]/10'
+                  }`}
+                >
+                  {wc}
+                </button>
+              ))}
+            </div>
+          </AutoFitContainer>
         </div>
       </div>
 
-      {/* High-Density Data Grid */}
-      <div className="overflow-x-auto">
-        <table className="w-full text-left border-collapse">
+      {/* High-Density Data Grid — fixed width with automatic font reduction (zero horizontal scroll) */}
+      <AutoFitContainer
+        baseFontPx={12}
+        minFontPx={5}
+        fitKey={`${selectedWeight}-${filter2026Only}-${searchQuery}-${visibleCount}-${expandedFighterId}-${filteredRoster.length}`}
+      >
+        <table className="w-full text-left border-collapse text-[1em]">
           <thead>
-            <tr className="border-b border-[#e2e8f0]/10 label-mono">
-              <th className="py-2.5 px-3">Fighter · Nickname · Belt · Ht · Stance · W-L-D</th>
-              <th className="py-2.5 px-3">Gym / Team</th>
-              <th className="py-2.5 px-3 text-right">Sig. Str/Rd (#1)</th>
-              <th className="py-2.5 px-3 text-right">Acc / Def (#2, #3)</th>
-              <th className="py-2.5 px-3 text-right">KO÷Fights / SUB / DEC (#4, #10, #8)</th>
-              <th className="py-2.5 px-3 text-right">TD/Rd &amp; Def (#6, #13)</th>
-              <th className="py-2.5 px-3 text-right">Control (#7)</th>
-              <th className="py-2.5 px-3 text-right">Ranked Opp ÷ Fights (#24)</th>
-              <th className="py-2.5 px-3 text-right">Stylistic Peer % (#16)</th>
-              <th className="py-2.5 px-3 text-right">Fight History &amp; Corner</th>
+            <tr className="border-b border-[#e2e8f0]/10 font-mono text-[0.86em] uppercase tracking-[0.06em] text-[#e2e8f0]/50">
+              <th className="py-[0.7em] px-[0.65em]">Fighter · Nickname · Belt · Ht · Stance · W-L-D</th>
+              <th className="py-[0.7em] px-[0.65em]">Gym / Team</th>
+              <th className="py-[0.7em] px-[0.65em] text-right">Sig. Str/Rd (#1)</th>
+              <th className="py-[0.7em] px-[0.65em] text-right">Acc / Def (#2, #3)</th>
+              <th className="py-[0.7em] px-[0.65em] text-right">KO÷Fights / SUB / DEC (#4, #10, #8)</th>
+              <th className="py-[0.7em] px-[0.65em] text-right">TD/Rd &amp; Def (#6, #13)</th>
+              <th className="py-[0.7em] px-[0.65em] text-right">Control (#7)</th>
+              <th className="py-[0.7em] px-[0.65em] text-right">Ranked Opp ÷ Fights (#24)</th>
+              <th className="py-[0.7em] px-[0.65em] text-right">Stylistic Peer % (#16)</th>
+              <th className="py-[0.7em] px-[0.65em] text-right">Fight History &amp; Corner</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#e2e8f0]/10 text-xs">
+          <tbody className="divide-y divide-[#e2e8f0]/10 text-[1em]">
             {filteredRoster.length === 0 ? (
               <tr>
                 <td colSpan={10} className="py-8 text-center text-[#e2e8f0]/50 font-mono">
@@ -219,23 +232,23 @@ export const FighterRosterTable: React.FC<FighterRosterTableProps> = ({
                 return (
                   <React.Fragment key={fighter.id}>
                     <tr className="hover:bg-[#0f1012]/60 transition-colors">
-                      <td className="py-3 px-3">
-                        <div className="flex items-center gap-3">
+                      <td className="py-[0.75em] px-[0.65em]">
+                        <div className="flex items-center gap-[0.75em] min-w-0">
                           <FighterAvatar
                             fighter={fighter}
                             corner={isRed ? 'red' : isBlue ? 'blue' : 'neutral'}
                             size="sm"
                           />
                           <div className="min-w-0">
-                            <div className="font-display font-extrabold uppercase text-sm text-[#e2e8f0] flex items-center gap-1.5 flex-wrap">
+                            <div className="font-display font-extrabold uppercase text-[1.15em] text-[#e2e8f0] flex items-center gap-[0.45em] flex-wrap leading-tight">
                               <span>{fighter.name}</span>
                               {fighter.nickname && fighter.nickname !== 'UFC Athlete' && (
-                                <span className="text-[#e2e8f0]/50 font-mono text-[10px] normal-case">
+                                <span className="text-[#e2e8f0]/50 font-mono text-[0.74em] normal-case">
                                   &ldquo;{fighter.nickname}&rdquo;
                                 </span>
                               )}
                               {(fighter.belt || fighter.divisionStatus === 'C') && (
-                                <span className="px-1.5 py-0.5 bg-amber-500/20 border border-amber-400/60 text-amber-300 font-mono text-[9px] uppercase tracking-wider font-bold">
+                                <span className="px-[0.45em] py-[0.15em] bg-amber-500/20 border border-amber-400/60 text-amber-300 font-mono text-[0.66em] uppercase tracking-wider font-bold">
                                   BELT (C)
                                 </span>
                               )}
@@ -243,9 +256,9 @@ export const FighterRosterTable: React.FC<FighterRosterTableProps> = ({
                                 fighter.divisionStatus !== 'C' &&
                                 fighter.divisionStatus !== 'Unranked' && (
                                 <span
-                                  className={`font-mono text-[10px] ${
+                                  className={`font-mono text-[0.74em] ${
                                     fighter.divisionStatus.startsWith('#')
-                                      ? 'px-1.5 py-0.5 bg-[#ff3e3e]/15 border border-[#ff3e3e]/40 text-[#ff3e3e] font-bold'
+                                      ? 'px-[0.45em] py-[0.15em] bg-[#ff3e3e]/15 border border-[#ff3e3e]/40 text-[#ff3e3e] font-bold'
                                       : 'text-[#e2e8f0]/45'
                                   }`}
                                 >
@@ -255,20 +268,20 @@ export const FighterRosterTable: React.FC<FighterRosterTableProps> = ({
                                 </span>
                               )}
                               {fighter.p4pRank && (
-                                <span className="px-1.5 py-0.5 bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-mono text-[9px] uppercase tracking-wider font-bold">
+                                <span className="px-[0.45em] py-[0.15em] bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-mono text-[0.66em] uppercase tracking-wider font-bold">
                                   {fighter.p4pRank}
                                 </span>
                               )}
                               {(fighter.imageUrl?.includes('2026-') ||
                                 fighter.previousFight?.event?.includes('2026') ||
                                 fighter.pastOpponents?.some((p) => p.event?.includes('2026'))) && (
-                                <span className="px-1.5 py-0.5 bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 font-mono text-[9px] uppercase tracking-wider font-bold">
+                                <span className="px-[0.45em] py-[0.15em] bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 font-mono text-[0.66em] uppercase tracking-wider font-bold">
                                   2026 Active
                                 </span>
                               )}
                               {fighter.latestFightEndedInDq && (
                                 <span
-                                  className="px-1.5 py-0.5 bg-amber-500/20 border border-amber-400/60 text-amber-300 font-mono text-[9px] uppercase tracking-wider font-bold"
+                                  className="px-[0.45em] py-[0.15em] bg-amber-500/20 border border-amber-400/60 text-amber-300 font-mono text-[0.66em] uppercase tracking-wider font-bold"
                                   title={
                                     fighter.latestFightDqDetails
                                       ? `Latest Fight ended in Disqualification: ${fighter.latestFightDqDetails.result} vs ${fighter.latestFightDqDetails.opponent} (${fighter.latestFightDqDetails.method})`
@@ -279,7 +292,7 @@ export const FighterRosterTable: React.FC<FighterRosterTableProps> = ({
                                 </span>
                               )}
                             </div>
-                            <div className="text-[11px] font-mono text-[#e2e8f0]/60">
+                            <div className="text-[0.92em] font-mono text-[#e2e8f0]/60">
                               {fighter.weightClass} · {fighter.height || `5' 10"`} · {fighter.stance} ·{' '}
                               <span className="font-mono text-[#e2e8f0] font-bold">
                                 {fighter.record.wins}-{fighter.record.losses}-{fighter.record.draws}
@@ -293,11 +306,11 @@ export const FighterRosterTable: React.FC<FighterRosterTableProps> = ({
                             </div>
                             {(fighter.divisionRecords || fighter.contextual?.divisionRecords) &&
                               (fighter.divisionRecords || fighter.contextual?.divisionRecords)!.length > 0 && (
-                                <div className="flex flex-wrap items-center gap-1.5 mt-1 font-mono text-[10px]">
+                                <div className="flex flex-wrap items-center gap-[0.4em] mt-[0.35em] font-mono text-[0.83em]">
                                   {(fighter.divisionRecords || fighter.contextual?.divisionRecords)!.map((dr) => (
                                     <span
                                       key={dr.weightClass}
-                                      className="px-1.5 py-0.5 bg-[#0f1012] border border-[#e2e8f0]/15 text-[#e2e8f0]/75"
+                                      className="px-[0.45em] py-[0.15em] bg-[#0f1012] border border-[#e2e8f0]/15 text-[#e2e8f0]/75"
                                     >
                                       {dr.weightClass.split(' (')[0]}: {dr.wins}-{dr.losses}
                                       {dr.draws > 0 ? `-${dr.draws}` : ''}
@@ -308,7 +321,7 @@ export const FighterRosterTable: React.FC<FighterRosterTableProps> = ({
                                   {(fighter.beltsWon || fighter.contextual?.beltsWon)?.map((bTitle) => (
                                     <span
                                       key={bTitle}
-                                      className="px-1.5 py-0.5 bg-amber-500/15 border border-amber-400/50 text-amber-300 font-bold"
+                                      className="px-[0.45em] py-[0.15em] bg-amber-500/15 border border-amber-400/50 text-amber-300 font-bold"
                                     >
                                       {bTitle}
                                     </span>
@@ -318,54 +331,54 @@ export const FighterRosterTable: React.FC<FighterRosterTableProps> = ({
                           </div>
                         </div>
                       </td>
-                      <td className="py-3 px-3">
-                        <div className="flex flex-col">
+                      <td className="py-[0.75em] px-[0.65em]">
+                        <div className="flex flex-col min-w-0">
                           <a
                             href={fighter.gymSourceUrl || 'https://www.ultimatefightingstats.com/ufc/fighters'}
                             target="_blank"
                             rel="noreferrer"
-                            className="font-mono text-[#e2e8f0] hover:text-cyan-300 transition-colors truncate max-w-[160px] inline-flex items-center gap-1"
+                            className="font-mono text-[#e2e8f0] hover:text-cyan-300 transition-colors truncate max-w-[13em] inline-flex items-center gap-[0.25em]"
                             title={`Training Camp & Gym verified via UltimateFightingStats.com: ${fighter.gym || 'Elite MMA Camp'}`}
                           >
                             <span className="truncate">{fighter.gym || 'Elite MMA Camp'}</span>
-                            <span className="text-[9px] text-cyan-400">↗</span>
+                            <span className="text-[0.75em] text-cyan-400 shrink-0">↗</span>
                           </a>
                           {fighter.gymLocation && (
-                            <span className="text-[10px] text-[#e2e8f0]/40 font-mono truncate max-w-[160px]">
+                            <span className="text-[0.83em] text-[#e2e8f0]/40 font-mono truncate max-w-[13em]">
                               {fighter.gymLocation}
                             </span>
                           )}
                         </div>
                       </td>
-                      <td className="py-3 px-3 text-right font-mono tabular-nums text-[#e2e8f0]">
+                      <td className="py-[0.75em] px-[0.65em] text-right font-mono tabular-nums text-[#e2e8f0]">
                         {fighter.stats.sigStrikesPerRound.toFixed(1)}
                       </td>
-                      <td className="py-3 px-3 text-right font-mono tabular-nums text-[#e2e8f0]/80">
+                      <td className="py-[0.75em] px-[0.65em] text-right font-mono tabular-nums text-[#e2e8f0]/80">
                         {fighter.stats.strikeAccuracy}% / {fighter.stats.strikingDefense}%
                       </td>
-                      <td className="py-3 px-3 text-right font-mono tabular-nums text-[#e2e8f0]/80">
+                      <td className="py-[0.75em] px-[0.65em] text-right font-mono tabular-nums text-[#e2e8f0]/80">
                         {fighter.stats.koTkoWins.toFixed(2)} / {fighter.stats.submissionWins} / {fighter.stats.decisionWins}
                       </td>
-                      <td className="py-3 px-3 text-right font-mono tabular-nums text-[#e2e8f0]/80">
+                      <td className="py-[0.75em] px-[0.65em] text-right font-mono tabular-nums text-[#e2e8f0]/80">
                         {fighter.stats.takedownsPerRound.toFixed(1)} · {fighter.stats.takedownDefense}%
                       </td>
-                      <td className="py-3 px-3 text-right font-mono tabular-nums text-[#e2e8f0]/80">
+                      <td className="py-[0.75em] px-[0.65em] text-right font-mono tabular-nums text-[#e2e8f0]/80">
                         {formatSecondsToMMSS(fighter.stats.controlTimeSecPerRound)}
                       </td>
-                      <td className="py-3 px-3 text-right font-mono tabular-nums text-[#ff3e3e] font-bold">
+                      <td className="py-[0.75em] px-[0.65em] text-right font-mono tabular-nums text-[#ff3e3e] font-bold">
                         {(fighter.stats.rankedOpponentsPerUfcFight ?? 0.5).toFixed(2)} ({fighter.contextual?.rankedOpponentsFacedCount ?? 4}/{fighter.contextual?.ufcBoutsCount ?? 8})
                       </td>
-                      <td className="py-3 px-3 text-right font-mono tabular-nums text-[#e2e8f0]">
+                      <td className="py-[0.75em] px-[0.65em] text-right font-mono tabular-nums text-[#e2e8f0]">
                         {fighter.stats.vsSimilarStatsWinPct}%
                       </td>
-                      <td className="py-3 px-3 text-right">
-                        <div className="inline-flex items-center gap-1.5">
+                      <td className="py-[0.75em] px-[0.65em] text-right">
+                        <div className="inline-flex items-center gap-[0.4em]">
                           <button
                             type="button"
                             onClick={() =>
                               setExpandedFighterId((prev) => (prev === fighter.id ? null : fighter.id))
                             }
-                            className={`px-2 py-1 text-[10px] font-mono uppercase tracking-wider transition-colors whitespace-nowrap shrink-0 cursor-pointer border ${
+                            className={`px-[0.55em] py-[0.3em] text-[0.83em] font-mono uppercase tracking-wider transition-colors whitespace-nowrap shrink-0 cursor-pointer border ${
                               isExpanded
                                 ? 'bg-[#ff3e3e] border-[#ff3e3e] text-[#0f1012] font-bold'
                                 : 'bg-[#0f1012] border-[#e2e8f0]/15 text-[#e2e8f0]/80 hover:border-[#ff3e3e] hover:text-white'
@@ -376,7 +389,7 @@ export const FighterRosterTable: React.FC<FighterRosterTableProps> = ({
                           <button
                             type="button"
                             onClick={() => onSelectRed(fighter)}
-                            className={`px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            className={`px-[0.6em] py-[0.3em] text-[0.83em] font-mono uppercase tracking-wider transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                               isRed
                                 ? 'bg-[#ff3e3e] text-[#0f1012] font-bold'
                                 : 'bg-[#0f1012] border border-[#e2e8f0]/15 text-[#e2e8f0]/80 hover:border-[#ff3e3e] hover:text-white'
@@ -387,7 +400,7 @@ export const FighterRosterTable: React.FC<FighterRosterTableProps> = ({
                           <button
                             type="button"
                             onClick={() => onSelectBlue(fighter)}
-                            className={`px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            className={`px-[0.6em] py-[0.3em] text-[0.83em] font-mono uppercase tracking-wider transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                               isBlue
                                 ? 'bg-[#3b82f6] text-white font-bold'
                                 : 'bg-[#0f1012] border border-[#e2e8f0]/15 text-[#e2e8f0]/80 hover:border-[#3b82f6] hover:text-white'
@@ -400,10 +413,10 @@ export const FighterRosterTable: React.FC<FighterRosterTableProps> = ({
                     </tr>
                     {isExpanded && (
                       <tr className="bg-[#0f1012]">
-                        <td colSpan={10} className="p-4 border-t border-[#e2e8f0]/10">
-                          <div className="space-y-3">
+                        <td colSpan={10} className="p-[1em] border-t border-[#e2e8f0]/10">
+                          <div className="space-y-3 min-w-0">
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                              <span className="label-mono text-[#ff3e3e]">
+                              <span className="font-mono text-[0.92em] uppercase tracking-[0.08em] text-[#ff3e3e]">
                                 {fighter.name} · {fighter.weightClass} · Career Record: {fighter.record.wins}-{fighter.record.losses}-{fighter.record.draws}
                                 {fighter.record.noContests ? ` (${fighter.record.noContests} NC)` : ''}
                                 {fighter.record.disqualificationLosses
@@ -540,7 +553,7 @@ export const FighterRosterTable: React.FC<FighterRosterTableProps> = ({
             </div>
           </div>
         )}
-      </div>
+      </AutoFitContainer>
     </section>
   );
 };

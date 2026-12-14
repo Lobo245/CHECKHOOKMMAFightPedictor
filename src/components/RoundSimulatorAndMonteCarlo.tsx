@@ -5,6 +5,7 @@ import {
   FightPredictionResult,
   MonteCarloRunSummary,
 } from '../types/mma';
+import { AutoFitContainer } from './AutoFit';
 import { Play, RefreshCw } from 'lucide-react';
 
 interface RoundSimulatorAndMonteCarloProps {
@@ -44,60 +45,65 @@ export const RoundSimulatorAndMonteCarlo: React.FC<RoundSimulatorAndMonteCarloPr
         </div>
 
 
-        <div className="overflow-x-auto mt-4">
-          <table className="w-full text-left border-collapse">
+        <AutoFitContainer
+          baseFontPx={12}
+          minFontPx={5.5}
+          className="mt-4"
+          fitKey={`${redFighter.id}-${blueFighter.id}-${scheduledRounds}`}
+        >
+          <table className="w-full text-left border-collapse text-[1em]">
             <thead>
-              <tr className="border-b border-[#e2e8f0]/10 label-mono">
-                <th className="py-2.5 px-3">Round</th>
-                <th className="py-2.5 px-3 text-right">Net Sig. Strikes (R : B)</th>
-                <th className="py-2.5 px-3 text-right">Proj. Takedowns (R : B)</th>
-                <th className="py-2.5 px-3 text-right">Mat Control (R : B)</th>
-                <th className="py-2.5 px-3 text-right">In-Round Finish Hazard</th>
-                <th className="py-2.5 px-3 text-right">10-9 Card Edge</th>
-                <th className="py-2.5 px-3">Primary Tactical Driver</th>
+              <tr className="border-b border-[#e2e8f0]/10 font-mono text-[0.86em] uppercase tracking-[0.06em] text-[#e2e8f0]/50">
+                <th className="py-[0.65em] px-[0.65em]">Round</th>
+                <th className="py-[0.65em] px-[0.65em] text-right">Net Sig. Strikes (R : B)</th>
+                <th className="py-[0.65em] px-[0.65em] text-right">Proj. Takedowns (R : B)</th>
+                <th className="py-[0.65em] px-[0.65em] text-right">Mat Control (R : B)</th>
+                <th className="py-[0.65em] px-[0.65em] text-right">In-Round Finish Hazard</th>
+                <th className="py-[0.65em] px-[0.65em] text-right">10-9 Card Edge</th>
+                <th className="py-[0.65em] px-[0.65em]">Primary Tactical Driver</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e2e8f0]/10 text-xs">
+            <tbody className="divide-y divide-[#e2e8f0]/10 text-[1em]">
               {prediction.roundProjections.map((rp) => (
                 <tr key={rp.round} className="hover:bg-[#0f1012]/60 transition-colors">
-                  <td className="py-3 px-3 font-mono tabular-nums font-bold text-[#e2e8f0]">
+                  <td className="py-[0.75em] px-[0.65em] font-mono tabular-nums font-bold text-[#e2e8f0] whitespace-nowrap">
                     Round {rp.round} {rp.round >= 4 ? '· Champ' : ''}
                   </td>
-                  <td className="py-3 px-3 text-right font-mono tabular-nums">
+                  <td className="py-[0.75em] px-[0.65em] text-right font-mono tabular-nums whitespace-nowrap">
                     <span className="text-[#ff3e3e] font-bold">{rp.redExpectedSigStrikes}</span>
-                    <span className="text-[#e2e8f0]/30 mx-1.5">:</span>
+                    <span className="text-[#e2e8f0]/30 mx-[0.35em]">:</span>
                     <span className="text-[#3b82f6] font-bold">{rp.blueExpectedSigStrikes}</span>
                   </td>
-                  <td className="py-3 px-3 text-right font-mono tabular-nums">
+                  <td className="py-[0.75em] px-[0.65em] text-right font-mono tabular-nums whitespace-nowrap">
                     <span className="text-[#ff3e3e]">{rp.redExpectedTakedowns.toFixed(1)}</span>
-                    <span className="text-[#e2e8f0]/30 mx-1.5">:</span>
+                    <span className="text-[#e2e8f0]/30 mx-[0.35em]">:</span>
                     <span className="text-[#3b82f6]">{rp.blueExpectedTakedowns.toFixed(1)}</span>
                   </td>
-                  <td className="py-3 px-3 text-right font-mono tabular-nums">
+                  <td className="py-[0.75em] px-[0.65em] text-right font-mono tabular-nums whitespace-nowrap">
                     <span className="text-[#ff3e3e]">{formatSecondsToMMSS(rp.redExpectedControlSec)}</span>
-                    <span className="text-[#e2e8f0]/30 mx-1.5">:</span>
+                    <span className="text-[#e2e8f0]/30 mx-[0.35em]">:</span>
                     <span className="text-[#3b82f6]">{formatSecondsToMMSS(rp.blueExpectedControlSec)}</span>
                   </td>
-                  <td className="py-3 px-3 text-right font-mono tabular-nums">
+                  <td className="py-[0.75em] px-[0.65em] text-right font-mono tabular-nums whitespace-nowrap">
                     <span className="text-[#ff3e3e]">{rp.redWinStoppageProb}%</span>
-                    <span className="text-[#e2e8f0]/30 mx-1">/</span>
+                    <span className="text-[#e2e8f0]/30 mx-[0.25em]">/</span>
                     <span className="text-[#3b82f6]">{rp.blueWinStoppageProb}%</span>
                   </td>
-                  <td className="py-3 px-3 text-right font-mono tabular-nums font-bold">
+                  <td className="py-[0.75em] px-[0.65em] text-right font-mono tabular-nums font-bold whitespace-nowrap">
                     {rp.redRoundWinProb >= rp.blueRoundWinProb ? (
                       <span className="text-[#ff3e3e]">Red {rp.redRoundWinProb}%</span>
                     ) : (
                       <span className="text-[#3b82f6]">Blue {rp.blueRoundWinProb}%</span>
                     )}
                   </td>
-                  <td className="py-3 px-3 text-[#e2e8f0]/75 max-w-[260px] truncate">
+                  <td className="py-[0.75em] px-[0.65em] text-[#e2e8f0]/75">
                     {rp.dominantFactor}
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
-        </div>
+        </AutoFitContainer>
       </div>
 
       {/* 10,000-Bout Monte Carlo Empirical Simulation Results */}
@@ -170,7 +176,7 @@ export const RoundSimulatorAndMonteCarlo: React.FC<RoundSimulatorAndMonteCarloPr
         {/* Sample Simulated Bout Log & Peer Comparison Matrix */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-3 border-t border-[#e2e8f0]/10">
           {/* Sample Play-by-Play Bouts */}
-          <div className="lg:col-span-7 space-y-2.5">
+          <div className="lg:col-span-7 space-y-2.5 min-w-0">
             <h3 className="label-mono text-[#e2e8f0] flex items-center gap-2">
               <Play className="w-3.5 h-3.5 text-[#ff3e3e]" />
               Sample Simulated Bouts from Current 10,000-Run Batch
@@ -217,7 +223,7 @@ export const RoundSimulatorAndMonteCarlo: React.FC<RoundSimulatorAndMonteCarloPr
           </div>
 
           {/* Detailed Former Opponent Similarity Breakdown (Metric #16) & Tactical Keys */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-4">
+          <div className="lg:col-span-5 flex flex-col justify-between gap-4 min-w-0">
             <div className="bg-[#0f1012] border border-[#e2e8f0]/10 p-4 space-y-3">
               <div className="label-mono text-[#ff3e3e]">
                 Metric #16: Performance vs Former Opponent Stylistically Similar to Current Opponent

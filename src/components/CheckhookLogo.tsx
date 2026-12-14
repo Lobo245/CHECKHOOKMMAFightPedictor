@@ -14,10 +14,14 @@ const VARIANT_CLASSES: Record<NonNullable<CheckhookLogoProps['variant']>, string
 export const CheckhookLogo: React.FC<CheckhookLogoProps> = ({
   variant = 'horizontal',
   className = '',
-}) => (
-  <span
-    className={`font-display font-extrabold uppercase tracking-tight text-[#ff3e3e] select-none shrink-0 ${VARIANT_CLASSES[variant]} ${className}`.trim()}
-  >
-    CHECKHOOK
-  </span>
-);
+}) => {
+  const hasCustomSize = /\btext-(?:\[|xs|sm|base|lg|xl|\dxl)/.test(className);
+  const sizeClass = hasCustomSize ? '' : VARIANT_CLASSES[variant];
+  return (
+    <span
+      className={`font-display font-extrabold uppercase tracking-tight text-[#ff3e3e] select-none shrink-0 ${sizeClass} ${className}`.trim()}
+    >
+      CHECKHOOK
+    </span>
+  );
+};

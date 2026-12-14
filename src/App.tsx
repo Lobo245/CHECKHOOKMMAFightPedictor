@@ -31,6 +31,7 @@ import { DumbdownBreakdown } from './components/DumbdownBreakdown';
 import { FighterAvatar } from './components/FighterAvatar';
 import { RecentMatchupsSidebar } from './components/RecentMatchupsSidebar';
 import { CheckhookMerchSection } from './components/CheckhookMerchSection';
+import { AutoFitContainer, AutoFitText } from './components/AutoFit';
 import { AlertTriangle, ArrowLeftRight, ArrowRight, CheckCircle2, History, Lock, Play, RotateCcw, Search, ShoppingBag } from 'lucide-react';
 
 type ActivePage = 'versus' | 'database' | 'merch';
@@ -145,7 +146,7 @@ const CornerFighterPanel: React.FC<CornerFighterPanelProps> = ({
   ];
 
   return (
-    <aside className="bg-[#1a1c1e] border border-[#e2e8f0]/10 p-6 flex flex-col gap-4">
+    <aside className="bg-[#1a1c1e] border border-[#e2e8f0]/10 p-6 flex flex-col gap-4 min-w-0 overflow-hidden">
       <div className="flex items-center justify-between">
         <div className={`label-mono ${textAccent}`}>
           {stepLabel} · {cornerLabel}
@@ -266,11 +267,16 @@ const CornerFighterPanel: React.FC<CornerFighterPanelProps> = ({
           <>
             <FighterAvatar fighter={fighter} corner={corner} size="hero" />
 
-            <div className="space-y-1">
-              <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="text-3xl font-display font-extrabold text-[#e2e8f0] uppercase">
+            <div className="space-y-1 min-w-0">
+              <div className="flex items-center gap-2 flex-wrap min-w-0">
+                <AutoFitText
+                  as="h2"
+                  minFontPx={14}
+                  fitKey={fighter.name}
+                  className="text-3xl font-display font-extrabold text-[#e2e8f0] uppercase leading-none"
+                >
                   {fighter.name}
-                </h2>
+                </AutoFitText>
                 {(fighter.belt || fighter.divisionStatus === 'C') && (
                   <span className="px-2 py-0.5 bg-amber-500/20 border border-amber-400/60 text-amber-300 font-mono text-[10px] uppercase tracking-wider font-bold">
                     UFC BELT (C)
@@ -864,103 +870,115 @@ export default function App() {
   const activeParamCount = prediction.metricContributions.filter((m) => !m.omitted).length;
 
   return (
-    <div className="min-h-screen bg-[#0f1012] text-[#e2e8f0] flex flex-col">
-      {/* Top Bar */}
-      <header className="sticky top-0 z-30 bg-[#0f1012] border-b border-[#e2e8f0]/10 px-6 lg:px-8 py-3 flex items-center justify-between gap-8">
-        <button
-          type="button"
-          onClick={() => setActivePage('versus')}
-          className="inline-flex items-center gap-3 whitespace-nowrap shrink-0 focus:outline-none cursor-pointer"
+    <div className="min-h-screen bg-[#0f1012] text-[#e2e8f0] flex flex-col overflow-x-clip">
+      {/* Top Bar — fixed width with automatic font reduction if content widens */}
+      <header className="sticky top-0 z-30 bg-[#0f1012] border-b border-[#e2e8f0]/10 px-4 sm:px-6 lg:px-8 py-3">
+        <AutoFitContainer
+          baseFontPx={16}
+          minFontPx={8}
+          fitKey={`${activePage}-${canRunSimulation}-${recentMatchups.length}`}
         >
-          <CheckhookLogo variant="horizontal" />
-        </button>
-
-        <nav className="hidden md:flex items-center gap-8">
-          {[
-            { id: 'versus' as const, label: 'VERSUS MODE' },
-            { id: 'database' as const, label: 'DATABASE' },
-            { id: 'merch' as const, label: 'MERCH', hasBadge: true },
-          ].map((item) => (
+          <div className="flex items-center justify-between gap-[1.25em] w-full">
             <button
-              key={item.id}
               type="button"
-              onClick={() => setActivePage(item.id)}
-              className={`font-mono text-[11px] uppercase tracking-[0.1em] transition-colors whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-1.5 ${
-                activePage === item.id
-                  ? 'text-[#ff3e3e] font-bold'
-                  : 'text-[#e2e8f0]/50 hover:text-[#ff3e3e]'
-              }`}
+              onClick={() => setActivePage('versus')}
+              className="inline-flex items-center gap-[0.6em] whitespace-nowrap shrink-0 focus:outline-none cursor-pointer"
             >
-              <span>{item.label}</span>
-              {item.hasBadge && (
-                <span className="px-1.5 py-0.2 bg-[#ff3e3e]/20 text-[#ff3e3e] text-[9px] font-bold rounded-xs border border-[#ff3e3e]/30">
-                  SHOP
-                </span>
-              )}
+              <CheckhookLogo variant="horizontal" className="text-[1.5em] sm:text-[1.85em]" />
             </button>
-          ))}
-        </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={() => setIsRecentSidebarOpen(true)}
-            className="inline-flex items-center gap-2 px-3.5 py-2.5 text-xs font-mono uppercase tracking-wider text-[#e2e8f0]/80 hover:text-white bg-[#1a1c1e] hover:bg-[#25282c] border border-[#e2e8f0]/15 transition-all cursor-pointer"
-            title="Open Recent Matchups Sidebar (Last 5 Simulated Bouts)"
-          >
-            <History className="w-3.5 h-3.5 text-[#ff3e3e]" />
-            <span className="hidden sm:inline font-semibold">Recent Matchups</span>
-            <span className="px-1.5 py-0.5 text-[10px] font-bold bg-[#ff3e3e]/20 text-[#ff3e3e] border border-[#ff3e3e]/30 rounded-xs">
-              {recentMatchups.length}
-            </span>
-          </button>
+            <nav className="hidden md:flex items-center gap-[1.75em]">
+              {[
+                { id: 'versus' as const, label: 'VERSUS MODE' },
+                { id: 'database' as const, label: 'DATABASE' },
+                { id: 'merch' as const, label: 'MERCH', hasBadge: true },
+              ].map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActivePage(item.id)}
+                  className={`font-mono text-[0.7em] uppercase tracking-[0.08em] transition-colors whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-[0.4em] ${
+                    activePage === item.id
+                      ? 'text-[#ff3e3e] font-bold'
+                      : 'text-[#e2e8f0]/50 hover:text-[#ff3e3e]'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  {item.hasBadge && (
+                    <span className="px-[0.45em] py-[0.1em] bg-[#ff3e3e]/20 text-[#ff3e3e] text-[0.82em] font-bold rounded-xs border border-[#ff3e3e]/30">
+                      SHOP
+                    </span>
+                  )}
+                </button>
+              ))}
+            </nav>
 
-          <button
-            type="button"
-            disabled={!canRunSimulation}
-            onClick={() => {
-              setActivePage('versus');
-              handleRunSimulation();
-              setTimeout(() => {
-                document.getElementById('round-simulator')?.scrollIntoView({ behavior: 'smooth' });
-              }, 80);
-            }}
-            className="px-6 py-3 text-xs font-display font-extrabold uppercase tracking-tight text-[#0f1012] bg-[#ff3e3e] hover:bg-[#ff3e3e]/90 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            {canRunSimulation ? 'SIMULATE 10,000 BOUTS' : 'SELECT FIGHTERS TO SIMULATE'}
-          </button>
-        </div>
+            <div className="flex items-center gap-[0.75em] shrink-0">
+              <button
+                type="button"
+                onClick={() => setIsRecentSidebarOpen(true)}
+                className="inline-flex items-center gap-[0.5em] px-[0.85em] py-[0.6em] text-[0.75em] font-mono uppercase tracking-wider text-[#e2e8f0]/80 hover:text-white bg-[#1a1c1e] hover:bg-[#25282c] border border-[#e2e8f0]/15 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                title="Open Recent Matchups Sidebar (Last 5 Simulated Bouts)"
+              >
+                <History className="w-[1.15em] h-[1.15em] text-[#ff3e3e] shrink-0" />
+                <span className="hidden sm:inline font-semibold">Recent Matchups</span>
+                <span className="px-[0.45em] py-[0.15em] text-[0.85em] font-bold bg-[#ff3e3e]/20 text-[#ff3e3e] border border-[#ff3e3e]/30 rounded-xs">
+                  {recentMatchups.length}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                disabled={!canRunSimulation}
+                onClick={() => {
+                  setActivePage('versus');
+                  handleRunSimulation();
+                  setTimeout(() => {
+                    document.getElementById('round-simulator')?.scrollIntoView({ behavior: 'smooth' });
+                  }, 80);
+                }}
+                className="px-[1.4em] py-[0.75em] text-[0.75em] font-display font-extrabold uppercase tracking-tight text-[#0f1012] bg-[#ff3e3e] hover:bg-[#ff3e3e]/90 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                {canRunSimulation ? 'SIMULATE 10,000 BOUTS' : 'SELECT FIGHTERS TO SIMULATE'}
+              </button>
+            </div>
+          </div>
+        </AutoFitContainer>
       </header>
 
-      {/* Mobile Navigation Bar */}
-      <div className="md:hidden flex items-center justify-between gap-2 overflow-x-auto px-4 py-2 bg-[#1a1c1e] border-b border-[#e2e8f0]/10">
-        <div className="flex items-center gap-1">
-          {[
-            { id: 'versus' as const, label: 'VERSUS' },
-            { id: 'database' as const, label: 'DATABASE' },
-            { id: 'merch' as const, label: 'MERCH' },
-          ].map((t) => (
+      {/* Mobile Navigation Bar — fixed width with automatic font reduction (zero horizontal scroll) */}
+      <div className="md:hidden px-4 py-2 bg-[#1a1c1e] border-b border-[#e2e8f0]/10">
+        <AutoFitContainer baseFontPx={11} minFontPx={7} fitKey={`${activePage}-${recentMatchups.length}`}>
+          <div className="flex items-center justify-between gap-[0.5em] w-full">
+            <div className="flex items-center gap-[0.25em]">
+              {[
+                { id: 'versus' as const, label: 'VERSUS' },
+                { id: 'database' as const, label: 'DATABASE' },
+                { id: 'merch' as const, label: 'MERCH' },
+              ].map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setActivePage(t.id)}
+                  className={`px-[0.75em] py-[0.4em] text-[1em] font-mono uppercase tracking-wider whitespace-nowrap shrink-0 ${
+                    activePage === t.id ? 'bg-[#ff3e3e] text-[#0f1012] font-bold' : 'text-[#e2e8f0]/60'
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
             <button
-              key={t.id}
               type="button"
-              onClick={() => setActivePage(t.id)}
-              className={`px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider whitespace-nowrap shrink-0 ${
-                activePage === t.id ? 'bg-[#ff3e3e] text-[#0f1012] font-bold' : 'text-[#e2e8f0]/60'
-              }`}
+              onClick={() => setIsRecentSidebarOpen(true)}
+              className="px-[0.65em] py-[0.4em] text-[0.92em] font-mono uppercase tracking-wider text-[#ff3e3e] bg-[#0f1012] border border-[#ff3e3e]/30 flex items-center gap-[0.35em] whitespace-nowrap shrink-0 cursor-pointer"
+              title="Open Recent Matchups Sidebar"
             >
-              {t.label}
+              <History className="w-[1em] h-[1em] shrink-0" />
+              <span>Recent ({recentMatchups.length})</span>
             </button>
-          ))}
-        </div>
-        <button
-          type="button"
-          onClick={() => setIsRecentSidebarOpen(true)}
-          className="px-2.5 py-1.5 text-[10px] font-mono uppercase tracking-wider text-[#ff3e3e] bg-[#0f1012] border border-[#ff3e3e]/30 flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
-          title="Open Recent Matchups Sidebar"
-        >
-          <History className="w-3 h-3" />
-          <span>Recent ({recentMatchups.length})</span>
-        </button>
+          </div>
+        </AutoFitContainer>
       </div>
 
       {/* Restored Configuration Toast Notification */}
@@ -981,7 +999,7 @@ export default function App() {
       )}
 
       {/* Main Content Container */}
-      <main className="max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 space-y-6 flex-1">
+      <main className="max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 space-y-6 flex-1 min-w-0">
         {activePage === 'database' && (
           <FighterRosterTable
             roster={roster}
@@ -1002,11 +1020,11 @@ export default function App() {
 
         {activePage === 'versus' && (
           <>
-            <section id="matchup-engine" className="space-y-6">
+            <section id="matchup-engine" className="space-y-6 min-w-0">
               {/* 4-Step Sequential Path Progress Header */}
-              <div className="bg-[#1a1c1e] border border-[#e2e8f0]/10 p-5 space-y-5">
-                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-                  <div>
+              <div className="bg-[#1a1c1e] border border-[#e2e8f0]/10 p-5 space-y-5 min-w-0 overflow-hidden">
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 min-w-0">
+                  <div className="min-w-0">
                     <div className="label-mono text-[#ff3e3e] mb-1">
                       Outcome Engine v.2.4 · Mandatory 4-Step Versus Protocol
                     </div>
@@ -1015,45 +1033,49 @@ export default function App() {
                     </h2>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2 shrink-0">
-                    <div className="flex items-center p-0.5 bg-[#0f1012] border border-[#e2e8f0]/15">
-                      {([3, 5] as const).map((rds) => (
+                  <div className="w-full lg:w-auto min-w-0 max-w-full">
+                    <AutoFitContainer baseFontPx={11} minFontPx={7.5} fitKey={`${scheduledRounds}-${redCornerSelected}-${blueCornerSelected}`}>
+                      <div className="flex flex-wrap items-center lg:justify-end gap-[0.5em]">
+                        <div className="flex items-center p-[0.15em] bg-[#0f1012] border border-[#e2e8f0]/15">
+                          {([3, 5] as const).map((rds) => (
+                            <button
+                              key={rds}
+                              type="button"
+                              onClick={() => {
+                                setScheduledRounds(rds);
+                                setSimulationRun(false);
+                              }}
+                              className={`px-[0.8em] py-[0.35em] text-[1em] font-mono uppercase tracking-wider transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                                scheduledRounds === rds
+                                  ? 'bg-[#ff3e3e] text-[#0f1012] font-bold'
+                                  : 'text-[#e2e8f0]/60 hover:text-white'
+                              }`}
+                            >
+                              {rds} Rounds ({rds * 5}m)
+                            </button>
+                          ))}
+                        </div>
+
                         <button
-                          key={rds}
                           type="button"
-                          onClick={() => {
-                            setScheduledRounds(rds);
-                            setSimulationRun(false);
-                          }}
-                          className={`px-3 py-1 text-[11px] font-mono uppercase tracking-wider transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                            scheduledRounds === rds
-                              ? 'bg-[#ff3e3e] text-[#0f1012] font-bold'
-                              : 'text-[#e2e8f0]/60 hover:text-white'
-                          }`}
+                          disabled={!redCornerSelected && !blueCornerSelected}
+                          onClick={handleSwapCorners}
+                          className="px-[0.8em] py-[0.45em] text-[1em] font-mono uppercase tracking-wider bg-[#0f1012] border border-[#e2e8f0]/15 hover:border-[#e2e8f0]/40 disabled:opacity-40 text-[#e2e8f0]/80 hover:text-white transition-colors whitespace-nowrap shrink-0 flex items-center gap-[0.4em] cursor-pointer"
                         >
-                          {rds} Rounds ({rds * 5}m)
+                          <ArrowLeftRight className="w-[1.15em] h-[1.15em] shrink-0" />
+                          <span>Swap Corners</span>
                         </button>
-                      ))}
-                    </div>
 
-                    <button
-                      type="button"
-                      disabled={!redCornerSelected && !blueCornerSelected}
-                      onClick={handleSwapCorners}
-                      className="px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider bg-[#0f1012] border border-[#e2e8f0]/15 hover:border-[#e2e8f0]/40 disabled:opacity-40 text-[#e2e8f0]/80 hover:text-white transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer"
-                    >
-                      <ArrowLeftRight className="w-3.5 h-3.5" />
-                      Swap Corners
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={handleResetVersusFlow}
-                      className="px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider bg-[#0f1012] border border-[#e2e8f0]/15 hover:border-[#ff3e3e]/60 text-[#e2e8f0]/80 hover:text-[#ff3e3e] transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer"
-                    >
-                      <RotateCcw className="w-3.5 h-3.5" />
-                      Reset Path
-                    </button>
+                        <button
+                          type="button"
+                          onClick={handleResetVersusFlow}
+                          className="px-[0.8em] py-[0.45em] text-[1em] font-mono uppercase tracking-wider bg-[#0f1012] border border-[#e2e8f0]/15 hover:border-[#ff3e3e]/60 text-[#e2e8f0]/80 hover:text-[#ff3e3e] transition-colors whitespace-nowrap shrink-0 flex items-center gap-[0.4em] cursor-pointer"
+                        >
+                          <RotateCcw className="w-[1.15em] h-[1.15em] shrink-0" />
+                          <span>Reset Path</span>
+                        </button>
+                      </div>
+                    </AutoFitContainer>
                   </div>
                 </div>
 
@@ -1151,25 +1173,29 @@ export default function App() {
                       colorClass: 'text-[#ff3e3e]/80',
                     },
                   ].map((group) => (
-                    <div key={group.label} className="space-y-1">
+                    <div key={group.label} className="space-y-1 min-w-0">
                       <div className={`text-[10px] font-mono uppercase tracking-wider ${group.colorClass}`}>
                         {group.label}
                       </div>
-                      <div className="flex flex-wrap items-center gap-1.5 p-2 bg-[#0f1012] border border-[#e2e8f0]/10">
-                        {group.classes.map((wc) => (
-                          <button
-                            key={wc}
-                            type="button"
-                            onClick={() => handleSelectVersusWeightClass(wc)}
-                            className={`px-3 py-2 text-[11px] font-mono uppercase tracking-wider transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                              versusWeightClass === wc
-                                ? 'bg-[#ff3e3e] text-[#0f1012] font-bold'
-                                : 'bg-[#1a1c1e] text-[#e2e8f0]/70 hover:text-white border border-[#e2e8f0]/10'
-                            }`}
-                          >
-                            {wc}
-                          </button>
-                        ))}
+                      <div className="p-2 bg-[#0f1012] border border-[#e2e8f0]/10 min-w-0">
+                        <AutoFitContainer baseFontPx={11} minFontPx={7.5} fitKey={`${group.label}-${versusWeightClass ?? 'none'}`}>
+                          <div className="flex flex-wrap items-center gap-[0.45em]">
+                            {group.classes.map((wc) => (
+                              <button
+                                key={wc}
+                                type="button"
+                                onClick={() => handleSelectVersusWeightClass(wc)}
+                                className={`px-[0.85em] py-[0.55em] text-[1em] font-mono uppercase tracking-wider transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                                  versusWeightClass === wc
+                                    ? 'bg-[#ff3e3e] text-[#0f1012] font-bold'
+                                    : 'bg-[#1a1c1e] text-[#e2e8f0]/70 hover:text-white border border-[#e2e8f0]/10'
+                                }`}
+                              >
+                                {wc}
+                              </button>
+                            ))}
+                          </div>
+                        </AutoFitContainer>
                       </div>
                     </div>
                   ))}
@@ -1177,7 +1203,7 @@ export default function App() {
               </div>
 
               {/* 3-Column Stage: Left Red Corner | Center Step 3 & Step 4 Forecast | Right Blue Corner */}
-              <div className="grid grid-cols-1 lg:grid-cols-[320px_1fr_320px] gap-6 items-start">
+              <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,290px)_minmax(0,1fr)_minmax(0,290px)] xl:grid-cols-[320px_minmax(0,1fr)_320px] gap-6 items-start">
                 <CornerFighterPanel
                   corner="red"
                   stepLabel="Step 2A"
@@ -1203,21 +1229,26 @@ export default function App() {
                 />
 
                 {/* Center Column: Step 3 (Run Simulation Gate) & Step 4 (System-Calibrated Forecast Result) */}
-                <div className="flex flex-col gap-6">
+                <div className="flex flex-col gap-6 min-w-0">
                   {!simulationRun ? (
-                    <div className="bg-[#1a1c1e] border border-[#e2e8f0]/10 p-8 text-center space-y-6">
+                    <div className="bg-[#1a1c1e] border border-[#e2e8f0]/10 p-6 sm:p-8 text-center space-y-6 min-w-0 overflow-hidden">
                       <div className="label-mono text-[#ff3e3e]">
                         Step 3 · Simulation &amp; Prediction Gate
                       </div>
 
-                      <div className="py-6 border-y border-[#e2e8f0]/10 space-y-4">
-                        <h1 className="text-3xl sm:text-4xl font-display font-extrabold uppercase text-[#e2e8f0]">
+                      <div className="py-6 border-y border-[#e2e8f0]/10 space-y-4 min-w-0">
+                        <AutoFitText
+                          as="h1"
+                          minFontPx={16}
+                          fitKey={`${canSelectFighters}-${canRunSimulation}-${redFighter.name}-${blueFighter.name}`}
+                          className="text-3xl sm:text-4xl font-display font-extrabold uppercase text-[#e2e8f0] leading-none"
+                        >
                           {!canSelectFighters
                             ? 'Step 1: Select a Weight Class Above'
                             : !canRunSimulation
                             ? 'Step 2: Select Both Red & Blue Corner Fighters'
                             : `${redFighter.name} vs ${blueFighter.name}`}
-                        </h1>
+                        </AutoFitText>
                         <p className="text-xs font-mono text-[#e2e8f0]/60 max-w-lg mx-auto">
                           {!canSelectFighters
                             ? 'Prediction and 10,000-bout Monte Carlo simulation remain locked until you complete Step 1 (Weightclass) and Step 2 (Red & Blue Corner Fighters).'
@@ -1231,30 +1262,30 @@ export default function App() {
                             type="button"
                             disabled={!canRunSimulation}
                             onClick={handleRunSimulation}
-                            className="px-8 py-4 text-sm font-display font-extrabold uppercase tracking-wider bg-[#ff3e3e] hover:bg-[#ff3e3e]/90 disabled:bg-[#e2e8f0]/10 disabled:text-[#e2e8f0]/30 text-[#0f1012] transition-colors inline-flex items-center gap-2.5 cursor-pointer disabled:cursor-not-allowed"
+                            className="px-6 sm:px-8 py-4 text-xs sm:text-sm font-display font-extrabold uppercase tracking-wider bg-[#ff3e3e] hover:bg-[#ff3e3e]/90 disabled:bg-[#e2e8f0]/10 disabled:text-[#e2e8f0]/30 text-[#0f1012] transition-colors inline-flex items-center gap-2.5 max-w-full cursor-pointer disabled:cursor-not-allowed"
                           >
-                            <Play className="w-4 h-4 fill-current" />
-                            3) Run Simulation &amp; Generate Result
+                            <Play className="w-4 h-4 fill-current shrink-0" />
+                            <span>3) Run Simulation &amp; Generate Result</span>
                           </button>
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-3 gap-2 text-left font-mono text-[11px]">
-                        <div className={`p-3 border ${canSelectFighters ? 'border-emerald-500/40 bg-emerald-500/5 text-emerald-300' : 'border-[#e2e8f0]/10 bg-[#0f1012] text-[#e2e8f0]/40'}`}>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-left font-mono text-[11px] min-w-0">
+                        <div className={`p-3 border min-w-0 break-words ${canSelectFighters ? 'border-emerald-500/40 bg-emerald-500/5 text-emerald-300' : 'border-[#e2e8f0]/10 bg-[#0f1012] text-[#e2e8f0]/40'}`}>
                           1) Weightclass: {versusWeightClass || 'Pending'}
                         </div>
-                        <div className={`p-3 border ${redCornerSelected ? 'border-emerald-500/40 bg-emerald-500/5 text-emerald-300' : 'border-[#e2e8f0]/10 bg-[#0f1012] text-[#e2e8f0]/40'}`}>
+                        <div className={`p-3 border min-w-0 break-words ${redCornerSelected ? 'border-emerald-500/40 bg-emerald-500/5 text-emerald-300' : 'border-[#e2e8f0]/10 bg-[#0f1012] text-[#e2e8f0]/40'}`}>
                           2A) Red: {redCornerSelected ? redFighter.name : 'Pending'}
                         </div>
-                        <div className={`p-3 border ${blueCornerSelected ? 'border-emerald-500/40 bg-emerald-500/5 text-emerald-300' : 'border-[#e2e8f0]/10 bg-[#0f1012] text-[#e2e8f0]/40'}`}>
+                        <div className={`p-3 border min-w-0 break-words ${blueCornerSelected ? 'border-emerald-500/40 bg-emerald-500/5 text-emerald-300' : 'border-[#e2e8f0]/10 bg-[#0f1012] text-[#e2e8f0]/40'}`}>
                           2B) Blue: {blueCornerSelected ? blueFighter.name : 'Pending'}
                         </div>
                       </div>
                     </div>
                   ) : (
                     <>
-                      <div className="bg-[#1a1c1e] border border-[#e2e8f0]/10 p-6 text-center">
-                        <div className="flex items-center justify-between mb-4">
+                      <div className="bg-[#1a1c1e] border border-[#e2e8f0]/10 p-6 text-center min-w-0 overflow-hidden">
+                        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                           <span className="label-mono text-emerald-400">
                             Step 4 · Simulation Result &amp; System-Calibrated Forecast
                           </span>
@@ -1266,13 +1297,23 @@ export default function App() {
                             Re-Run 10,000 Bouts
                           </button>
                         </div>
-                        <div className="py-10 border-b border-[#e2e8f0]/10">
-                          <h1 className="text-5xl sm:text-6xl xl:text-7xl font-display font-extrabold uppercase text-[#ff3e3e] text-balance">
+                        <div className="py-10 border-b border-[#e2e8f0]/10 min-w-0">
+                          <AutoFitText
+                            as="h1"
+                            minFontPx={18}
+                            fitKey={`${favoredCorner}-${favoredProb}`}
+                            className="text-5xl sm:text-6xl xl:text-7xl font-display font-extrabold uppercase text-[#ff3e3e] text-balance leading-none"
+                          >
                             {favoredCorner}
-                          </h1>
-                          <div className="text-3xl sm:text-4xl font-display font-extrabold uppercase text-[#e2e8f0]/50 mt-3">
+                          </AutoFitText>
+                          <AutoFitText
+                            as="div"
+                            minFontPx={14}
+                            fitKey={favoredProb}
+                            className="text-3xl sm:text-4xl font-display font-extrabold uppercase text-[#e2e8f0]/50 mt-3 leading-none"
+                          >
                             Projected {favoredProb}%
-                          </div>
+                          </AutoFitText>
                         </div>
 
                         <div className="h-3 w-full bg-white/5 flex my-4">
@@ -1391,14 +1432,14 @@ export default function App() {
                 />
 
                 {/* CHECKHOOK MMA Merch Spotlight Banner */}
-                <div className="bg-gradient-to-r from-[#141517] via-[#1a1c1e] to-[#141517] border border-[#e2e8f0]/10 p-6 flex flex-col sm:flex-row items-center justify-between gap-5">
-                  <div className="flex items-center gap-4">
+                <div className="bg-gradient-to-r from-[#141517] via-[#1a1c1e] to-[#141517] border border-[#e2e8f0]/10 p-6 flex flex-col sm:flex-row items-center justify-between gap-5 min-w-0 overflow-hidden">
+                  <div className="flex items-center gap-4 min-w-0">
                     <img
                       src="https://imgproxy.fourthwall.dev/26DLIfXFQZrG0ASY2wtsxd3ddsDoSO8lcyTotWOJBM4/rs:fill:192:192:0/bg:ff0000/sm:1/enc/7Qy2MP3fgIDhCPnA/DghWHJyROh2XvyPV/68ojRzEBMDJEU_FU/qXYuqPAy4SIhgeSU/QbCRm3LbVwVb4WoR/Wo-F1VWj7q1Ol2qA/5Yij9K0jGOWUNhvS/B_tChmeeAcYnvQ4d/2u37ccVVGsfD38yU/GuUQOe6oK74Ci4xa/9bW23qxNQxRjGczV/wAC-bvNPTzhJKqov.png"
                       alt="CheckHook MMA Logo"
                       className="w-12 h-12 rounded-full border border-[#ff3e3e]/40 shadow-sm shrink-0"
                     />
-                    <div>
+                    <div className="min-w-0">
                       <div className="label-mono text-[#ff3e3e]">Official Fourthwall Store</div>
                       <h4 className="text-base font-display font-extrabold uppercase text-white">
                         CHECKHOOK MMA Official Collections
@@ -1409,7 +1450,7 @@ export default function App() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3 shrink-0">
+                  <div className="flex flex-wrap items-center gap-3 shrink-0 max-w-full">
                     <button
                       type="button"
                       onClick={() => {

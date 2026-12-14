@@ -14,6 +14,7 @@ import {
   Eye,
   Image as ImageIcon
 } from 'lucide-react';
+import { AutoFitContainer } from './AutoFit';
 
 export type MerchCategory = 'Fight Fan Merch' | 'Fighter Fanservice' | 'Minimalist Streetwear' | 'I Train Merch';
 
@@ -639,8 +640,8 @@ export const CheckhookMerchSection: React.FC = () => {
           <div className="absolute inset-0 bg-gradient-to-r from-[#0f1012] via-[#0f1012]/90 to-[#141517]/80" />
         </div>
 
-        <div className="relative z-10 p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-          <div className="space-y-4 max-w-2xl">
+        <div className="relative z-10 p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8 min-w-0">
+          <div className="space-y-4 max-w-2xl min-w-0">
             <div className="flex items-center gap-3">
               <img
                 src={STORE_BRAND_ICON}
@@ -699,40 +700,44 @@ export const CheckhookMerchSection: React.FC = () => {
               <span>VISIT OFFICIAL STORE</span>
               <ExternalLink className="w-4 h-4" />
             </a>
-            <div className="text-[11px] font-mono text-[#e2e8f0]/50 text-center flex items-center justify-center gap-1.5">
+            <div className="text-[11px] font-mono text-[#e2e8f0]/50 text-center flex flex-wrap items-center justify-center gap-1.5 min-w-0">
               <span>Direct URL:</span>
-              <span className="text-[#e2e8f0]/80">checkhookmma-chm-shop.fourthwall.com</span>
+              <span className="text-[#e2e8f0]/80 break-all">checkhookmma-chm-shop.fourthwall.com</span>
             </div>
           </div>
         </div>
       </div>
 
       {/* Collection Filter Navigation & Sort Bar */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-2 border-b border-[#e2e8f0]/10">
-        <div className="flex flex-wrap items-center gap-1.5 bg-[#141517] p-1 border border-[#e2e8f0]/10">
-          {collections.map((col) => (
-            <button
-              key={col.id}
-              type="button"
-              onClick={() => setActiveCategory(col.id)}
-              className={`px-3 py-1.5 text-xs font-mono uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-2 ${
-                activeCategory === col.id
-                  ? 'bg-[#ff3e3e] text-[#0f1012] font-bold'
-                  : 'text-[#e2e8f0]/60 hover:text-white'
-              }`}
-            >
-              <span>{col.label}</span>
-              <span
-                className={`px-1.5 py-0.2 text-[10px] rounded-xs font-bold ${
-                  activeCategory === col.id
-                    ? 'bg-[#0f1012] text-[#ff3e3e]'
-                    : 'bg-[#0f1012] text-[#e2e8f0]/50'
-                }`}
-              >
-                {col.count}
-              </span>
-            </button>
-          ))}
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-2 border-b border-[#e2e8f0]/10 min-w-0">
+        <div className="w-full sm:w-auto flex-1 min-w-0 max-w-full bg-[#141517] p-1 border border-[#e2e8f0]/10">
+          <AutoFitContainer baseFontPx={12} minFontPx={8} fitKey={activeCategory}>
+            <div className="flex flex-wrap items-center gap-[0.35em]">
+              {collections.map((col) => (
+                <button
+                  key={col.id}
+                  type="button"
+                  onClick={() => setActiveCategory(col.id)}
+                  className={`px-[0.75em] py-[0.4em] text-[1em] font-mono uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-[0.5em] whitespace-nowrap shrink-0 ${
+                    activeCategory === col.id
+                      ? 'bg-[#ff3e3e] text-[#0f1012] font-bold'
+                      : 'text-[#e2e8f0]/60 hover:text-white'
+                  }`}
+                >
+                  <span>{col.label}</span>
+                  <span
+                    className={`px-[0.4em] py-[0.1em] text-[0.83em] rounded-xs font-bold ${
+                      activeCategory === col.id
+                        ? 'bg-[#0f1012] text-[#ff3e3e]'
+                        : 'bg-[#0f1012] text-[#e2e8f0]/50'
+                    }`}
+                  >
+                    {col.count}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </AutoFitContainer>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">

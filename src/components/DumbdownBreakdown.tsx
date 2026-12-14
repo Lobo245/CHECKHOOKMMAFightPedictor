@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { formatSecondsToMMSS } from '../data/fighters';
 import { getP4pSignificanceScore } from '../data/ufcOfficialRankings';
 import { FighterProfile, FightPredictionResult } from '../types/mma';
+import { AutoFitContainer } from './AutoFit';
 import { ChevronDown, ChevronRight, FileText } from 'lucide-react';
 
 interface DumbdownBreakdownProps {
@@ -312,9 +313,9 @@ export const DumbdownBreakdown: React.FC<DumbdownBreakdownProps> = ({
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 min-w-0">
       {/* Section 1: Plain-English ("Dumbdown") Fight Summary */}
-      <section id="dumbdown-section" className="bg-[#1a1c1e] border border-[#e2e8f0]/10 p-6 space-y-5">
+      <section id="dumbdown-section" className="bg-[#1a1c1e] border border-[#e2e8f0]/10 p-6 space-y-5 min-w-0 overflow-hidden">
         <div className="border-b border-[#e2e8f0]/10 pb-4">
           <div className="label-mono mb-1">Plain-English Narrative</div>
           <h2 className="text-2xl font-display font-extrabold text-[#e2e8f0] uppercase">
@@ -392,10 +393,10 @@ export const DumbdownBreakdown: React.FC<DumbdownBreakdownProps> = ({
       {/* Section 2: Separate 25-Stat Translation Section (Requires Selection to Show) */}
       <section
         id="stat-translation-section"
-        className="bg-[#1a1c1e] border border-[#e2e8f0]/10 p-6 space-y-5"
+        className="bg-[#1a1c1e] border border-[#e2e8f0]/10 p-6 space-y-5 min-w-0 overflow-hidden"
       >
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 min-w-0">
+          <div className="min-w-0">
             <div className="label-mono text-[#ff3e3e] mb-1">
               25-Parameter Plain-English Breakdown
             </div>
@@ -407,31 +408,39 @@ export const DumbdownBreakdown: React.FC<DumbdownBreakdownProps> = ({
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setIsStatTranslationSelected((prev) => !prev)}
-            className={`px-4 py-2.5 text-xs font-mono uppercase tracking-wider border transition-colors whitespace-nowrap shrink-0 flex items-center gap-2 cursor-pointer ${
-              isStatTranslationSelected
-                ? 'bg-[#ff3e3e] text-[#0f1012] border-[#ff3e3e] font-bold'
-                : 'bg-[#0f1012] text-[#e2e8f0] border-[#e2e8f0]/20 hover:border-[#ff3e3e] hover:text-[#ff3e3e]'
-            }`}
-          >
-            <FileText className="w-3.5 h-3.5" />
-            {isStatTranslationSelected ? 'Hide 25-Stat Translation' : 'Select to Show 25-Stat Translation'}
-            {isStatTranslationSelected ? (
-              <ChevronDown className="w-4 h-4" />
-            ) : (
-              <ChevronRight className="w-4 h-4" />
-            )}
-          </button>
+          <div className="sm:w-auto w-full shrink-0 max-w-full min-w-0">
+            <AutoFitContainer
+              baseFontPx={12}
+              minFontPx={8}
+              fitKey={isStatTranslationSelected ? 'open' : 'closed'}
+            >
+              <button
+                type="button"
+                onClick={() => setIsStatTranslationSelected((prev) => !prev)}
+                className={`w-full sm:w-auto px-[1.15em] py-[0.75em] text-[1em] font-mono uppercase tracking-wider border transition-colors whitespace-nowrap flex items-center justify-center gap-[0.55em] cursor-pointer ${
+                  isStatTranslationSelected
+                    ? 'bg-[#ff3e3e] text-[#0f1012] border-[#ff3e3e] font-bold'
+                    : 'bg-[#0f1012] text-[#e2e8f0] border-[#e2e8f0]/20 hover:border-[#ff3e3e] hover:text-[#ff3e3e]'
+                }`}
+              >
+                <FileText className="w-[1.15em] h-[1.15em] shrink-0" />
+                <span>{isStatTranslationSelected ? 'Hide 25-Stat Translation' : 'Select to Show 25-Stat Translation'}</span>
+                {isStatTranslationSelected ? (
+                  <ChevronDown className="w-[1.25em] h-[1.25em] shrink-0" />
+                ) : (
+                  <ChevronRight className="w-[1.25em] h-[1.25em] shrink-0" />
+                )}
+              </button>
+            </AutoFitContainer>
+          </div>
         </div>
 
         {isStatTranslationSelected && (
-          <div className="pt-4 border-t border-[#e2e8f0]/10 grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div className="pt-4 border-t border-[#e2e8f0]/10 grid grid-cols-1 md:grid-cols-2 gap-3.5 min-w-0">
             {simplifiedSentences.map((item) => (
               <div
                 key={item.num}
-                className={`bg-[#0f1012] border p-4 space-y-1.5 ${
+                className={`bg-[#0f1012] border p-4 space-y-1.5 min-w-0 overflow-hidden ${
                   item.omitted ? 'border-[#e2e8f0]/5 opacity-70' : 'border-[#e2e8f0]/10'
                 }`}
               >

@@ -10,6 +10,7 @@ import {
   MetricCategory,
 } from '../types/mma';
 import { RotateCcw, Sliders } from 'lucide-react';
+import { AutoFitContainer } from './AutoFit';
 
 interface SixteenMetricWorkbenchProps {
   redFighter: FighterProfile;
@@ -55,11 +56,11 @@ export const SixteenMetricWorkbench: React.FC<SixteenMetricWorkbenchProps> = ({
   ];
 
   return (
-    <section id="metric-matrix" className="space-y-5">
+    <section id="metric-matrix" className="space-y-5 min-w-0">
       {/* Header & Interactive Category Filter Bar */}
-      <div className="bg-[#1a1c1e] border border-[#e2e8f0]/10 p-6">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#e2e8f0]/10">
-          <div>
+      <div className="bg-[#1a1c1e] border border-[#e2e8f0]/10 p-6 min-w-0 overflow-hidden">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#e2e8f0]/10 min-w-0">
+          <div className="min-w-0">
             <div className="label-mono mb-1">Interactive Parameter Lab · All UFC Bouts &amp; Past 4 Fights Calibration</div>
             <h2 className="text-2xl font-display font-extrabold text-[#e2e8f0] uppercase">
               01. 25-Parameter Combat Telemetry &amp; Contextual History Workbench
@@ -69,7 +70,7 @@ export const SixteenMetricWorkbench: React.FC<SixteenMetricWorkbenchProps> = ({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5 min-w-0">
             <button
               type="button"
               onClick={() => setShowWeightTuner((prev) => !prev)}
@@ -146,25 +147,29 @@ export const SixteenMetricWorkbench: React.FC<SixteenMetricWorkbenchProps> = ({
         )}
 
         {/* Interactive Category Segmented Filter Buttons */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-4">
-          <div className="flex flex-wrap items-center gap-1 p-1 bg-[#0f1012] border border-[#e2e8f0]/10">
-            {categoryLabels.map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setActiveTab(cat.id)}
-                className={`px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider transition-colors whitespace-nowrap shrink-0 ${
-                  activeTab === cat.id
-                    ? 'bg-[#ff3e3e] text-[#0f1012] font-bold'
-                    : 'text-[#e2e8f0]/60 hover:text-white'
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-4 min-w-0">
+          <div className="flex-1 min-w-0 max-w-full bg-[#0f1012] border border-[#e2e8f0]/10 p-1">
+            <AutoFitContainer baseFontPx={11} minFontPx={7.5} fitKey={activeTab}>
+              <div className="flex flex-wrap items-center gap-[0.35em]">
+                {categoryLabels.map((cat) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setActiveTab(cat.id)}
+                    className={`px-[0.9em] py-[0.45em] text-[1em] font-mono uppercase tracking-wider transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      activeTab === cat.id
+                        ? 'bg-[#ff3e3e] text-[#0f1012] font-bold'
+                        : 'text-[#e2e8f0]/60 hover:text-white'
+                    }`}
+                  >
+                    {cat.label}
+                  </button>
+                ))}
+              </div>
+            </AutoFitContainer>
           </div>
 
-          <div className="label-mono">
+          <div className="label-mono shrink-0">
             <span className="text-[#ff3e3e] font-bold">{activeMetricsCount} Active Parameters</span> · {omittedMetricsCount} Omitted · {scheduledRounds}R Scaling
           </div>
         </div>
@@ -196,9 +201,9 @@ export const SixteenMetricWorkbench: React.FC<SixteenMetricWorkbenchProps> = ({
 
       {/* Contextual Deep-Dive Cards for Very Previous Opponents (#17), Common Opponents (#22), and Round Momentum (#21) */}
       {(activeTab === 'all' || activeTab === 'contextual') && (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 min-w-0">
           {/* Card 1: Comparison of the Very Previous Opponents of Each of the Fighters (#17 - Significant Parameter) */}
-          <div className="bg-[#1a1c1e] border border-[#e2e8f0]/10 p-5 space-y-3.5">
+          <div className="bg-[#1a1c1e] border border-[#e2e8f0]/10 p-5 space-y-3.5 min-w-0 overflow-hidden">
             <div>
               <div className="flex items-center justify-between gap-2">
                 <span className="label-mono text-[#ff3e3e]">
@@ -443,8 +448,8 @@ export const SixteenMetricWorkbench: React.FC<SixteenMetricWorkbenchProps> = ({
                     </div>
 
                     {/* Head-to-Head Previous Opponent Comparison Matrix */}
-                    <div className="bg-[#0f1012] border border-[#e2e8f0]/10 p-2.5 space-y-1.5 text-[11px]">
-                      <div className="flex items-center justify-between font-bold text-[#e2e8f0]">
+                    <div className="bg-[#0f1012] border border-[#e2e8f0]/10 p-2.5 space-y-1.5 text-[11px] min-w-0 overflow-hidden">
+                      <div className="flex items-center justify-between gap-2 flex-wrap font-bold text-[#e2e8f0]">
                         <span className="text-[#e2e8f0]/70 uppercase text-[10px] tracking-wide">
                           Previous Opponents Comparative Matrix
                         </span>
@@ -457,67 +462,73 @@ export const SixteenMetricWorkbench: React.FC<SixteenMetricWorkbenchProps> = ({
                         </span>
                       </div>
 
-                      <div className="grid grid-cols-3 gap-1 pt-1 border-t border-[#e2e8f0]/10 text-[10px] text-[#e2e8f0]/70">
-                        <span className="font-semibold text-[#e2e8f0]/40 uppercase">Metric</span>
-                        <span className="text-[#ff3e3e] font-semibold truncate text-center">{redFighter.name.split(' ').pop()}</span>
-                        <span className="text-[#3b82f6] font-semibold truncate text-center">{blueFighter.name.split(' ').pop()}</span>
+                      <AutoFitContainer
+                        baseFontPx={10}
+                        minFontPx={7}
+                        fitKey={`${redPrevName}-${bluePrevName}`}
+                      >
+                        <div className="grid grid-cols-3 gap-[0.4em] pt-[0.4em] border-t border-[#e2e8f0]/10 text-[1em] text-[#e2e8f0]/70">
+                          <span className="font-semibold text-[#e2e8f0]/40 uppercase">Metric</span>
+                          <span className="text-[#ff3e3e] font-semibold truncate text-center">{redFighter.name.split(' ').pop()}</span>
+                          <span className="text-[#3b82f6] font-semibold truncate text-center">{blueFighter.name.split(' ').pop()}</span>
 
-                        <span className="text-[#e2e8f0]/60">Opponent</span>
-                        <span className="truncate text-center">{redPrevName}</span>
-                        <span className="truncate text-center">{bluePrevName}</span>
+                          <span className="text-[#e2e8f0]/60">Opponent</span>
+                          <span className="truncate text-center">{redPrevName}</span>
+                          <span className="truncate text-center">{bluePrevName}</span>
 
-                        <span className="text-[#e2e8f0]/60">Caliber</span>
-                        <span className="truncate text-center text-[#ff3e3e]">{redCaliberLabel}</span>
-                        <span className="truncate text-center text-[#3b82f6]">{blueCaliberLabel}</span>
+                          <span className="text-[#e2e8f0]/60">Caliber</span>
+                          <span className="truncate text-center text-[#ff3e3e]">{redCaliberLabel}</span>
+                          <span className="truncate text-center text-[#3b82f6]">{blueCaliberLabel}</span>
 
-                        <span className="text-[#e2e8f0]/60">Outcome</span>
-                        <span className={`text-center font-bold ${redResult === 'Win' ? 'text-emerald-400' : 'text-[#ff3e3e]'}`}>
-                          {redResult} (R{redRound})
-                        </span>
-                        <span className={`text-center font-bold ${blueResult === 'Win' ? 'text-emerald-400' : 'text-[#ff3e3e]'}`}>
-                          {blueResult} (R{blueRound})
-                        </span>
+                          <span className="text-[#e2e8f0]/60">Outcome</span>
+                          <span className={`text-center font-bold ${redResult === 'Win' ? 'text-emerald-400' : 'text-[#ff3e3e]'}`}>
+                            {redResult} (R{redRound})
+                          </span>
+                          <span className={`text-center font-bold ${blueResult === 'Win' ? 'text-emerald-400' : 'text-[#ff3e3e]'}`}>
+                            {blueResult} (R{blueRound})
+                          </span>
 
-                        <span className="text-[#e2e8f0]/60">Str. Margin</span>
-                        <span className={`text-center font-bold ${redDiff >= 0 ? 'text-emerald-400' : 'text-[#ff3e3e]'}`}>
-                          {redDiff >= 0 ? `+${redDiff}` : redDiff}
-                        </span>
-                        <span className={`text-center font-bold ${blueDiff >= 0 ? 'text-emerald-400' : 'text-[#ff3e3e]'}`}>
-                          {blueDiff >= 0 ? `+${blueDiff}` : blueDiff}
-                        </span>
+                          <span className="text-[#e2e8f0]/60">Str. Margin</span>
+                          <span className={`text-center font-bold ${redDiff >= 0 ? 'text-emerald-400' : 'text-[#ff3e3e]'}`}>
+                            {redDiff >= 0 ? `+${redDiff}` : redDiff}
+                          </span>
+                          <span className={`text-center font-bold ${blueDiff >= 0 ? 'text-emerald-400' : 'text-[#ff3e3e]'}`}>
+                            {blueDiff >= 0 ? `+${blueDiff}` : blueDiff}
+                          </span>
 
-                        <span className="text-[#e2e8f0]/60">Knockdowns</span>
-                        <span className="text-center font-mono">
-                          {redFight?.knockdowns ?? 0} KD
-                        </span>
-                        <span className="text-center font-mono">
-                          {blueFight?.knockdowns ?? 0} KD
-                        </span>
+                          <span className="text-[#e2e8f0]/60">Knockdowns</span>
+                          <span className="text-center font-mono">
+                            {redFight?.knockdowns ?? 0} KD
+                          </span>
+                          <span className="text-center font-mono">
+                            {blueFight?.knockdowns ?? 0} KD
+                          </span>
 
-                        <span className="text-[#e2e8f0]/60">Sub. Attempts</span>
-                        <span className="text-center font-mono">
-                          {redFight?.submissionAttempts ?? 0} Sub
-                        </span>
-                        <span className="text-center font-mono">
-                          {blueFight?.submissionAttempts ?? 0} Sub
-                        </span>
+                          <span className="text-[#e2e8f0]/60">Sub. Attempts</span>
+                          <span className="text-center font-mono">
+                            {redFight?.submissionAttempts ?? 0} Sub
+                          </span>
+                          <span className="text-center font-mono">
+                            {blueFight?.submissionAttempts ?? 0} Sub
+                          </span>
 
-                        <span className="text-[#e2e8f0]/60">Takedowns</span>
-                        <span className="text-center font-mono">
-                          {redFight?.takedownsLanded ?? 0}/{redFight?.takedownsAttempted ?? (redFight?.takedownsLanded ?? 0)} TD
-                        </span>
-                        <span className="text-center font-mono">
-                          {blueFight?.takedownsLanded ?? 0}/{blueFight?.takedownsAttempted ?? (blueFight?.takedownsLanded ?? 0)} TD
-                        </span>
+                          <span className="text-[#e2e8f0]/60">Takedowns</span>
+                          <span className="text-center font-mono">
+                            {redFight?.takedownsLanded ?? 0}/{redFight?.takedownsAttempted ?? (redFight?.takedownsLanded ?? 0)} TD
+                          </span>
+                          <span className="text-center font-mono">
+                            {blueFight?.takedownsLanded ?? 0}/{blueFight?.takedownsAttempted ?? (blueFight?.takedownsLanded ?? 0)} TD
+                          </span>
 
-                        <span className="text-[#e2e8f0]/60">Control</span>
-                        <span className="text-center font-mono">
-                          {formatSecondsToMMSS(redFight?.controlTimeSec ?? redPrev?.controlTimeSec ?? 60)}
-                        </span>
-                        <span className="text-center font-mono">
-                          {formatSecondsToMMSS(blueFight?.controlTimeSec ?? bluePrev?.controlTimeSec ?? 60)}
-                        </span>
-                      </div>
+                          <span className="text-[#e2e8f0]/60">Control</span>
+                          <span className="text-center font-mono">
+                            {formatSecondsToMMSS(redFight?.controlTimeSec ?? redPrev?.controlTimeSec ?? 60)}
+                          </span>
+                          <span className="text-center font-mono">
+                            {formatSecondsToMMSS(blueFight?.controlTimeSec ?? bluePrev?.controlTimeSec ?? 60)}
+                          </span>
+                        </div>
+                      </AutoFitContainer>
                     </div>
                   </>
                 );
@@ -526,7 +537,7 @@ export const SixteenMetricWorkbench: React.FC<SixteenMetricWorkbenchProps> = ({
           </div>
 
           {/* Card 2: Comparison of Round Momentum of Very Last Fight won by decision of Red Corner & Blue Corner Fighters Separately (#21) */}
-          <div className="bg-[#1a1c1e] border border-[#e2e8f0]/10 p-5 space-y-3">
+          <div className="bg-[#1a1c1e] border border-[#e2e8f0]/10 p-5 space-y-3 min-w-0 overflow-hidden">
             <div>
               <div className="flex items-center justify-between gap-2">
                 <span className="label-mono text-[#ff3e3e]">
@@ -664,7 +675,7 @@ export const SixteenMetricWorkbench: React.FC<SixteenMetricWorkbenchProps> = ({
           </div>
 
           {/* Card 3: Common Former Opponents (#22) & Weight Cut (#20) */}
-          <div className="bg-[#1a1c1e] border border-[#e2e8f0]/10 p-5 flex flex-col justify-between gap-3">
+          <div className="bg-[#1a1c1e] border border-[#e2e8f0]/10 p-5 flex flex-col justify-between gap-3 min-w-0 overflow-hidden">
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <div className="label-mono text-[#ff3e3e]">
@@ -816,7 +827,7 @@ export const SixteenMetricWorkbench: React.FC<SixteenMetricWorkbenchProps> = ({
       </div>
 
       {/* 25-Parameter Interactive Comparison Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 min-w-0">
         {filteredMetrics.map((def) => {
           const contrib = prediction.metricContributions.find((c) => c.key === def.key);
           const redVal =
@@ -844,7 +855,7 @@ export const SixteenMetricWorkbench: React.FC<SixteenMetricWorkbenchProps> = ({
           return (
             <div
               key={def.key}
-              className={`bg-[#1a1c1e] border p-5 flex flex-col justify-between gap-3 transition-colors ${
+              className={`bg-[#1a1c1e] border p-5 flex flex-col justify-between gap-3 transition-colors min-w-0 overflow-hidden ${
                 isOmitted
                   ? 'border-[#e2e8f0]/5 opacity-70'
                   : 'border-[#e2e8f0]/10 hover:border-[#e2e8f0]/25'

@@ -139,7 +139,7 @@ export const RecentMatchupsSidebar: React.FC<RecentMatchupsSidebarProps> = ({
         </div>
 
         {/* Scrollable Content */}
-        <div className="flex-1 overflow-y-auto px-6 py-5 space-y-4">
+        <div className="flex-1 overflow-y-auto overflow-x-hidden px-6 py-5 space-y-4 min-w-0">
           {recentMatchups.length === 0 ? (
             <div className="py-14 px-4 text-center border border-dashed border-[#e2e8f0]/10 bg-[#141517] space-y-4">
               <div className="w-12 h-12 mx-auto rounded-xs bg-[#1a1c1e] border border-[#e2e8f0]/10 flex items-center justify-center text-[#e2e8f0]/40">

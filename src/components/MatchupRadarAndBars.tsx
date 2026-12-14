@@ -1,5 +1,6 @@
 import React from 'react';
 import { FighterProfile, FightPredictionResult } from '../types/mma';
+import { AutoFitContainer } from './AutoFit';
 
 interface MatchupRadarAndBarsProps {
   redFighter: FighterProfile;
@@ -103,25 +104,25 @@ export const MatchupRadarAndBars: React.FC<MatchupRadarAndBarsProps> = ({
   ];
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch min-w-0">
       {/* Left: 8-Axis Octagon Telemetry Radar */}
-      <div className="lg:col-span-5 bg-[#1a1c1e] border border-[#e2e8f0]/10 p-6 flex flex-col justify-between">
-        <div className="flex items-center justify-between border-b border-[#e2e8f0]/10 pb-3 mb-4">
-          <div>
+      <div className="lg:col-span-5 bg-[#1a1c1e] border border-[#e2e8f0]/10 p-6 flex flex-col justify-between min-w-0 overflow-hidden">
+        <div className="flex items-center justify-between gap-2 flex-wrap border-b border-[#e2e8f0]/10 pb-3 mb-4 min-w-0">
+          <div className="min-w-0">
             <div className="label-mono mb-1">8-Vector Comparison</div>
             <h3 className="text-xl font-display font-extrabold text-[#e2e8f0] uppercase">
               Octagon Telemetry Overlay
             </h3>
           </div>
-          <div className="flex items-center gap-3 text-xs font-mono tabular-nums uppercase">
+          <div className="flex items-center gap-3 text-xs font-mono tabular-nums uppercase shrink-0">
             <span className="text-[#ff3e3e]">Red</span>
             <span className="text-[#e2e8f0]/30">/</span>
             <span className="text-[#3b82f6]">Blue</span>
           </div>
         </div>
 
-        <div className="flex items-center justify-center my-auto py-2">
-          <svg viewBox="0 0 300 280" className="w-full max-w-[320px] h-auto overflow-visible">
+        <div className="flex items-center justify-center my-auto py-2 min-w-0">
+          <svg viewBox="-45 0 390 280" className="w-full max-w-[340px] h-auto overflow-hidden">
             {/* Concentric Octagon Rings */}
             {[0.25, 0.5, 0.75, 1.0].map((scale, sIdx) => {
               const ringPts = axes
@@ -187,36 +188,46 @@ export const MatchupRadarAndBars: React.FC<MatchupRadarAndBarsProps> = ({
         </div>
 
         {/* 4 Category Composite Scores */}
-        <div className="grid grid-cols-4 gap-px bg-[#e2e8f0]/10 border border-[#e2e8f0]/10 mt-4 text-center">
-          {[
-            { label: 'Striking', r: prediction.categoryEdges.striking.red, b: prediction.categoryEdges.striking.blue },
-            { label: 'Grappling', r: prediction.categoryEdges.grappling.red, b: prediction.categoryEdges.grappling.blue },
-            { label: 'Finishing', r: prediction.categoryEdges.finishing.red, b: prediction.categoryEdges.finishing.blue },
-            { label: 'Meta / IQ', r: prediction.categoryEdges.meta.red, b: prediction.categoryEdges.meta.blue },
-          ].map((cat) => (
-            <div key={cat.label} className="bg-[#1a1c1e] px-2 py-2.5">
-              <div className="label-mono mb-1">{cat.label}</div>
-              <div className="text-xs font-mono tabular-nums font-bold">
-                <span className="text-[#ff3e3e]">{cat.r}</span>
-                <span className="text-[#e2e8f0]/40 mx-1">:</span>
-                <span className="text-[#3b82f6]">{cat.b}</span>
-              </div>
+        <div className="mt-4 border border-[#e2e8f0]/10">
+          <AutoFitContainer
+            baseFontPx={11}
+            minFontPx={7}
+            fitKey={`${prediction.categoryEdges.striking.red}-${prediction.categoryEdges.meta.blue}`}
+          >
+            <div className="grid grid-cols-4 gap-px bg-[#e2e8f0]/10 text-center">
+              {[
+                { label: 'Striking', r: prediction.categoryEdges.striking.red, b: prediction.categoryEdges.striking.blue },
+                { label: 'Grappling', r: prediction.categoryEdges.grappling.red, b: prediction.categoryEdges.grappling.blue },
+                { label: 'Finishing', r: prediction.categoryEdges.finishing.red, b: prediction.categoryEdges.finishing.blue },
+                { label: 'Meta / IQ', r: prediction.categoryEdges.meta.red, b: prediction.categoryEdges.meta.blue },
+              ].map((cat) => (
+                <div key={cat.label} className="bg-[#1a1c1e] px-[0.45em] py-[0.65em] min-w-0">
+                  <div className="font-mono text-[0.82em] uppercase tracking-[0.06em] text-[#e2e8f0]/50 mb-[0.25em] whitespace-nowrap">
+                    {cat.label}
+                  </div>
+                  <div className="text-[1.05em] font-mono tabular-nums font-bold whitespace-nowrap">
+                    <span className="text-[#ff3e3e]">{cat.r}</span>
+                    <span className="text-[#e2e8f0]/40 mx-[0.2em]">:</span>
+                    <span className="text-[#3b82f6]">{cat.b}</span>
+                  </div>
+                </div>
+              ))}
             </div>
-          ))}
+          </AutoFitContainer>
         </div>
       </div>
 
       {/* Right: Method of Victory Matrix & Metrics #15 and #16 Breakdown */}
-      <div className="lg:col-span-7 bg-[#1a1c1e] border border-[#e2e8f0]/10 p-6 flex flex-col justify-between gap-5">
-        <div>
-          <div className="flex items-center justify-between border-b border-[#e2e8f0]/10 pb-3 mb-5">
-            <div>
+      <div className="lg:col-span-7 bg-[#1a1c1e] border border-[#e2e8f0]/10 p-6 flex flex-col justify-between gap-5 min-w-0 overflow-hidden">
+        <div className="min-w-0">
+          <div className="flex items-center justify-between gap-2 flex-wrap border-b border-[#e2e8f0]/10 pb-3 mb-5 min-w-0">
+            <div className="min-w-0">
               <div className="label-mono mb-1">Outcome Distribution</div>
               <h3 className="text-xl font-display font-extrabold text-[#e2e8f0] uppercase">
                 Victory Matrix ({scheduledRounds} Rounds)
               </h3>
             </div>
-            <div className="label-mono">
+            <div className="label-mono shrink-0">
               Expected Length: <span className="text-[#ff3e3e] font-bold">{prediction.expectedFightDurationRounds} Rds</span>
             </div>
           </div>
@@ -254,23 +265,23 @@ export const MatchupRadarAndBars: React.FC<MatchupRadarAndBarsProps> = ({
         </div>
 
         {/* Dedicated Deep-Dive on Metric #15 (Winning with Lesser Sig. Strikes) & Metric #16 (Similar Profile Matchups) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-[#e2e8f0]/10 border border-[#e2e8f0]/10 mt-2">
-          <div className="bg-[#0f1012] p-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-[#e2e8f0]/10 border border-[#e2e8f0]/10 mt-2 min-w-0">
+          <div className="bg-[#0f1012] p-4 min-w-0 overflow-hidden">
             <div className="label-mono text-[#ff3e3e] mb-1.5">
               15. Low-Volume Victory Theft Index
             </div>
             <p className="text-xs text-[#e2e8f0]/60 leading-relaxed mb-3">
               Likelihood of winning the fight despite landing fewer total significant strikes (via single-shot knockdowns, top-control theft, or opportunistic chokes).
             </p>
-            <div className="flex items-center justify-between text-xs font-mono tabular-nums border-t border-[#e2e8f0]/10 pt-2">
-              <div>
-                <span className="text-[#e2e8f0]/50 block text-[10px] uppercase">{redFighter.name}</span>
+            <div className="flex items-center justify-between gap-2 flex-wrap text-xs font-mono tabular-nums border-t border-[#e2e8f0]/10 pt-2 min-w-0">
+              <div className="min-w-0">
+                <span className="text-[#e2e8f0]/50 block text-[10px] uppercase truncate">{redFighter.name}</span>
                 <span className="text-[#ff3e3e] font-bold">
                   {redFighter.stats.lesserSigStrikesWins} bouts · {prediction.lesserStrikesStealProbabilityRed}% steal
                 </span>
               </div>
-              <div className="text-right">
-                <span className="text-[#e2e8f0]/50 block text-[10px] uppercase">{blueFighter.name}</span>
+              <div className="text-right min-w-0">
+                <span className="text-[#e2e8f0]/50 block text-[10px] uppercase truncate">{blueFighter.name}</span>
                 <span className="text-[#3b82f6] font-bold">
                   {blueFighter.stats.lesserSigStrikesWins} bouts · {prediction.lesserStrikesStealProbabilityBlue}% steal
                 </span>
@@ -278,31 +289,37 @@ export const MatchupRadarAndBars: React.FC<MatchupRadarAndBarsProps> = ({
             </div>
           </div>
 
-          <div className="bg-[#0f1012] p-4">
+          <div className="bg-[#0f1012] p-4 min-w-0 overflow-hidden">
             <div className="label-mono text-[#ff3e3e] mb-1.5">
               16. Performance vs Stylistically Similar Former Opponent
             </div>
             <p className="text-xs text-[#e2e8f0]/60 leading-relaxed mb-2">
               Performance of each fighter against a former opponent who is stylistically similar to their current opponent:
             </p>
-            <div className="space-y-1.5 text-xs font-mono tabular-nums">
-              <div className="flex items-center justify-between">
-                <span className="text-[#e2e8f0]/80 truncate max-w-[155px]">
-                  {redFighter.name} vs {prediction.redPeerComparisons[0]?.peerFighterName}
-                </span>
-                <span className="text-[#ff3e3e] font-bold">
-                  {prediction.redPeerComparisons[0]?.similarityToOpponentPct}% sim · {prediction.redPeerComparisons[0]?.historicalOutcome} ({redFighter.stats.vsSimilarStatsWinPct}%)
-                </span>
+            <AutoFitContainer
+              baseFontPx={11.5}
+              minFontPx={7.5}
+              fitKey={`${redFighter.id}-${blueFighter.id}`}
+            >
+              <div className="space-y-[0.4em] text-[1em] font-mono tabular-nums">
+                <div className="flex items-center justify-between gap-[0.6em] whitespace-nowrap">
+                  <span className="text-[#e2e8f0]/80">
+                    {redFighter.name} vs {prediction.redPeerComparisons[0]?.peerFighterName}
+                  </span>
+                  <span className="text-[#ff3e3e] font-bold shrink-0">
+                    {prediction.redPeerComparisons[0]?.similarityToOpponentPct}% sim · {prediction.redPeerComparisons[0]?.historicalOutcome} ({redFighter.stats.vsSimilarStatsWinPct}%)
+                  </span>
+                </div>
+                <div className="flex items-center justify-between gap-[0.6em] whitespace-nowrap">
+                  <span className="text-[#e2e8f0]/80">
+                    {blueFighter.name} vs {prediction.bluePeerComparisons[0]?.peerFighterName}
+                  </span>
+                  <span className="text-[#3b82f6] font-bold shrink-0">
+                    {prediction.bluePeerComparisons[0]?.similarityToOpponentPct}% sim · {prediction.bluePeerComparisons[0]?.historicalOutcome} ({blueFighter.stats.vsSimilarStatsWinPct}%)
+                  </span>
+                </div>
               </div>
-              <div className="flex items-center justify-between">
-                <span className="text-[#e2e8f0]/80 truncate max-w-[155px]">
-                  {blueFighter.name} vs {prediction.bluePeerComparisons[0]?.peerFighterName}
-                </span>
-                <span className="text-[#3b82f6] font-bold">
-                  {prediction.bluePeerComparisons[0]?.similarityToOpponentPct}% sim · {prediction.bluePeerComparisons[0]?.historicalOutcome} ({blueFighter.stats.vsSimilarStatsWinPct}%)
-                </span>
-              </div>
-            </div>
+            </AutoFitContainer>
           </div>
         </div>
       </div>
