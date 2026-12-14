@@ -340,7 +340,7 @@ export const DumbdownBreakdown: React.FC<DumbdownBreakdownProps> = ({
               {blueFighter.gym || 'Elite MMA Camp'}
             </span>
             ) fight over <strong>{scheduledRounds} rounds</strong>, our 25-parameter model favors{' '}
-            <strong className={favored.id === redFighter.id ? 'text-[#ef4444]' : 'text-[#3b82f6]'}>
+            <strong className={favored.id === redFighter.id ? 'text-[#ff3e3e]' : 'text-[#3b82f6]'}>
               {favored.name} ({favoredProb}% chance to win)
             </strong>
             , with their most likely path to victory being <strong>{topMethodText}</strong>.{' '}
@@ -369,7 +369,7 @@ export const DumbdownBreakdown: React.FC<DumbdownBreakdownProps> = ({
                 prediction.stylisticDynamic.type === 'striker_vs_striker_omitted'
                   ? 'bg-amber-500/10 border-amber-400/50 text-amber-200 shadow-[0_0_10px_rgba(245,158,11,0.12)]'
                   : prediction.stylisticDynamic.favoredSide === 'red'
-                  ? 'bg-[#ef4444]/10 border-[#ef4444]/50 text-red-200 shadow-[0_0_10px_rgba(239,68,68,0.12)]'
+                  ? 'bg-[#ff3e3e]/10 border-[#ff3e3e]/50 text-[#ff3e3e] shadow-[0_0_10px_rgba(255,62,62,0.12)]'
                   : 'bg-[#3b82f6]/10 border-[#3b82f6]/50 text-blue-200 shadow-[0_0_10px_rgba(59,130,246,0.12)]'
               }`}
             >
@@ -446,7 +446,7 @@ export const DumbdownBreakdown: React.FC<DumbdownBreakdownProps> = ({
                     {item.omitted ? (
                       <span className="text-[#ff3e3e]">Omitted by Rule</span>
                     ) : item.edge === 'red' ? (
-                      <span className="text-[#ef4444] font-bold">Favors {rName.split(' ').pop()}</span>
+                      <span className="text-[#ff3e3e] font-bold">Favors {rName.split(' ').pop()}</span>
                     ) : item.edge === 'blue' ? (
                       <span className="text-[#3b82f6] font-bold">Favors {bName.split(' ').pop()}</span>
                     ) : (

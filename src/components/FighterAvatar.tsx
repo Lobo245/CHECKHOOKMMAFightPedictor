@@ -37,7 +37,7 @@ export const FighterAvatar: React.FC<FighterAvatarProps> = ({
 
   const borderClasses =
     corner === 'red'
-      ? 'border-[#ef4444]/60 bg-gradient-to-tr from-[#222222] to-[#111111]'
+      ? 'border-[#ff3e3e]/60 bg-gradient-to-tr from-[#222222] to-[#111111]'
       : corner === 'blue'
       ? 'border-[#3b82f6]/60 bg-gradient-to-tr from-[#222222] to-[#111111]'
       : 'border-[#e2e8f0]/15 bg-gradient-to-tr from-[#222222] to-[#111111]';

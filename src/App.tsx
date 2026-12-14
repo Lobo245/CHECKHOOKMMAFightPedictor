@@ -95,18 +95,18 @@ const CornerFighterPanel: React.FC<CornerFighterPanelProps> = ({
 }) => {
   const isRed = corner === 'red';
   const cornerLabel = isRed ? 'Red Corner' : 'Blue Corner';
-  const textAccent = isRed ? 'text-[#ef4444]' : 'text-[#3b82f6]';
-  const bgAccent = isRed ? 'bg-[#ef4444]' : 'bg-[#3b82f6]';
+  const textAccent = isRed ? 'text-[#ff3e3e]' : 'text-[#3b82f6]';
+  const bgAccent = isRed ? 'bg-[#ff3e3e]' : 'bg-[#3b82f6]';
   const badgeClasses = isRed
-    ? 'bg-[#ef4444]/15 border-[#ef4444]/40 text-[#ef4444]'
+    ? 'bg-[#ff3e3e]/15 border-[#ff3e3e]/40 text-[#ff3e3e]'
     : 'bg-[#3b82f6]/15 border-[#3b82f6]/40 text-[#3b82f6]';
   const inputBorderClasses = isRed
-    ? 'hover:border-[#ef4444]/60 focus:border-[#ef4444]'
+    ? 'hover:border-[#ff3e3e]/60 focus:border-[#ff3e3e]'
     : 'hover:border-[#3b82f6]/60 focus:border-[#3b82f6]';
-  const dropdownBorderClasses = isRed ? 'border-[#ef4444]/50' : 'border-[#3b82f6]/50';
-  const dropdownItemHover = isRed ? 'hover:bg-[#ef4444]/15' : 'hover:bg-[#3b82f6]/15';
-  const emptyBoxBorder = isRed ? 'border-[#ef4444]/30' : 'border-[#3b82f6]/30';
-  const lockIconColor = isRed ? 'text-[#ef4444]/60' : 'text-[#3b82f6]/60';
+  const dropdownBorderClasses = isRed ? 'border-[#ff3e3e]/50' : 'border-[#3b82f6]/50';
+  const dropdownItemHover = isRed ? 'hover:bg-[#ff3e3e]/15' : 'hover:bg-[#3b82f6]/15';
+  const emptyBoxBorder = isRed ? 'border-[#ff3e3e]/30' : 'border-[#3b82f6]/30';
+  const lockIconColor = isRed ? 'text-[#ff3e3e]/60' : 'text-[#3b82f6]/60';
 
   const telemetryBars = [
     {
@@ -925,7 +925,7 @@ export default function App() {
                 document.getElementById('round-simulator')?.scrollIntoView({ behavior: 'smooth' });
               }, 80);
             }}
-            className="px-6 py-3 text-xs font-display font-extrabold uppercase tracking-tight text-[#0f1012] bg-[#ff3e3e] hover:bg-[#ef4444] disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="px-6 py-3 text-xs font-display font-extrabold uppercase tracking-tight text-[#0f1012] bg-[#ff3e3e] hover:bg-[#ff3e3e]/90 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             {canRunSimulation ? 'SIMULATE 10,000 BOUTS' : 'SELECT FIGHTERS TO SIMULATE'}
           </button>
@@ -1146,7 +1146,7 @@ export default function App() {
                       colorClass: 'text-[#e2e8f0]/50',
                     },
                     {
-                      label: "WMMA Weight Classes (4 Women's Divisions)",
+                      label: "WMMA Weight Classes (3 Women's Divisions)",
                       classes: WMMA_WEIGHT_CLASSES,
                       colorClass: 'text-[#ff3e3e]/80',
                     },
@@ -1231,7 +1231,7 @@ export default function App() {
                             type="button"
                             disabled={!canRunSimulation}
                             onClick={handleRunSimulation}
-                            className="px-8 py-4 text-sm font-display font-extrabold uppercase tracking-wider bg-[#ff3e3e] hover:bg-[#ef4444] disabled:bg-[#e2e8f0]/10 disabled:text-[#e2e8f0]/30 text-[#0f1012] transition-colors inline-flex items-center gap-2.5 cursor-pointer disabled:cursor-not-allowed"
+                            className="px-8 py-4 text-sm font-display font-extrabold uppercase tracking-wider bg-[#ff3e3e] hover:bg-[#ff3e3e]/90 disabled:bg-[#e2e8f0]/10 disabled:text-[#e2e8f0]/30 text-[#0f1012] transition-colors inline-flex items-center gap-2.5 cursor-pointer disabled:cursor-not-allowed"
                           >
                             <Play className="w-4 h-4 fill-current" />
                             3) Run Simulation &amp; Generate Result
@@ -1277,7 +1277,7 @@ export default function App() {
 
                         <div className="h-3 w-full bg-white/5 flex my-4">
                           <div
-                            className="bg-[#ef4444] h-full transition-all duration-300"
+                            className="bg-[#ff3e3e] h-full transition-all duration-300"
                             style={{ width: `${prediction.redWinProb}%` }}
                           />
                           <div
@@ -1287,7 +1287,7 @@ export default function App() {
                         </div>
 
                         <div className="flex flex-wrap items-center justify-between gap-2 label-mono">
-                          <span className="text-[#ef4444] font-bold">
+                          <span className="text-[#ff3e3e] font-bold">
                             {redFighter.name}: {prediction.redWinProb}%
                           </span>
                           <span>
@@ -1304,7 +1304,7 @@ export default function App() {
                               prediction.stylisticDynamic.type === 'striker_vs_striker_omitted'
                                 ? 'bg-amber-500/10 border-amber-400/40 text-amber-200'
                                 : prediction.stylisticDynamic.favoredSide === 'red'
-                                ? 'bg-[#ef4444]/10 border-[#ef4444]/40 text-red-200'
+                                ? 'bg-[#ff3e3e]/10 border-[#ff3e3e]/40 text-[#ff3e3e]'
                                 : 'bg-[#3b82f6]/10 border-[#3b82f6]/40 text-blue-200'
                             }`}
                           >
@@ -1416,7 +1416,7 @@ export default function App() {
                         setActivePage('merch');
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                       }}
-                      className="px-4 py-2.5 bg-[#ff3e3e] hover:bg-[#ef4444] text-[#0f1012] font-display font-black text-xs uppercase tracking-tight cursor-pointer"
+                      className="px-4 py-2.5 bg-[#ff3e3e] hover:bg-[#ff3e3e]/90 text-[#0f1012] font-display font-black text-xs uppercase tracking-tight cursor-pointer"
                     >
                       Explore Merch Section
                     </button>

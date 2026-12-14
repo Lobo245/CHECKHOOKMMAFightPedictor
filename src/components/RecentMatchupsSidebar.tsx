@@ -232,10 +232,10 @@ export const RecentMatchupsSidebar: React.FC<RecentMatchupsSidebarProps> = ({
                           size="sm"
                         />
                         <div className="min-w-0">
-                          <div className="text-[10px] font-mono font-bold text-[#ef4444] uppercase flex items-center gap-1.5">
+                          <div className="text-[10px] font-mono font-bold text-[#ff3e3e] uppercase flex items-center gap-1.5">
                             RED CORNER
                             {isRedFavored && (
-                              <span className="px-1 py-0.2 bg-[#ef4444]/20 text-[#ef4444] text-[9px] rounded-xs font-bold">
+                              <span className="px-1 py-0.2 bg-[#ff3e3e]/20 text-[#ff3e3e] text-[9px] rounded-xs font-bold">
                                 FAVORED
                               </span>
                             )}
@@ -248,7 +248,7 @@ export const RecentMatchupsSidebar: React.FC<RecentMatchupsSidebarProps> = ({
                             {matchup.redFighter.record.noContests ? ` (${matchup.redFighter.record.noContests} NC)` : ''}
                           </div>
                           <div className="text-[11px] font-mono tabular-nums text-[#e2e8f0]/70 flex items-center gap-1.5">
-                            <span className="text-[#ef4444] font-bold">
+                            <span className="text-[#ff3e3e] font-bold">
                               {matchup.redWinProb.toFixed(1)}%
                             </span>
                             <span className="text-[#e2e8f0]/40">·</span>
@@ -304,7 +304,7 @@ export const RecentMatchupsSidebar: React.FC<RecentMatchupsSidebarProps> = ({
                     <div className="space-y-1">
                       <div className="h-1.5 w-full bg-[#0f1012] flex overflow-hidden border border-[#e2e8f0]/10">
                         <div
-                          className="bg-[#ef4444] h-full transition-all duration-300"
+                          className="bg-[#ff3e3e] h-full transition-all duration-300"
                           style={{ width: `${Math.max(5, Math.min(95, matchup.redWinProb))}%` }}
                         />
                         <div
@@ -332,7 +332,7 @@ export const RecentMatchupsSidebar: React.FC<RecentMatchupsSidebarProps> = ({
                       className={`w-full py-2 px-3 text-xs font-mono uppercase tracking-wider font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
                         isCurrentlyActive
                           ? 'bg-emerald-500/15 border border-emerald-500/50 text-emerald-300 hover:bg-emerald-500/25'
-                          : 'bg-[#ff3e3e] hover:bg-[#ef4444] text-[#0f1012]'
+                          : 'bg-[#ff3e3e] hover:bg-[#ff3e3e]/90 text-[#0f1012]'
                       }`}
                     >
                       {isCurrentlyActive ? (

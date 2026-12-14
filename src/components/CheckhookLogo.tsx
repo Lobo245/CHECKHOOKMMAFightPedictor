@@ -16,7 +16,7 @@ export const CheckhookLogo: React.FC<CheckhookLogoProps> = ({
   className = '',
 }) => (
   <span
-    className={`font-display font-extrabold uppercase tracking-tight text-[#b91c1c] select-none shrink-0 ${VARIANT_CLASSES[variant]} ${className}`.trim()}
+    className={`font-display font-extrabold uppercase tracking-tight text-[#ff3e3e] select-none shrink-0 ${VARIANT_CLASSES[variant]} ${className}`.trim()}
   >
     CHECKHOOK
   </span>

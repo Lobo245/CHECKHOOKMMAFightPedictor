@@ -60,9 +60,11 @@ export const UFC_WOMENS_P4P_RANKINGS: { rank: number; name: string }[] = [
  * Current UFC Meta Division Rankings (Champion + #1 through #15)
  * Includes all 8 Men's Meta Divisions and 3 Women's Meta Divisions.
  */
-export const UFC_DIVISION_RANKINGS: Record<
-  WeightClass,
-  { champion?: string; ranked: { rank: number; name: string }[] }
+export const UFC_DIVISION_RANKINGS: Partial<
+  Record<
+    WeightClass,
+    { champion?: string; ranked: { rank: number; name: string }[] }
+  >
 > = {
   'Flyweight (125 lbs)': {
     champion: 'Joshua Van',
@@ -283,9 +285,6 @@ export const UFC_DIVISION_RANKINGS: Record<
       { rank: 14, name: 'Nina Milosevic' },
       { rank: 15, name: 'Macy Chiasson' },
     ],
-  },
-  "Women's Featherweight (145 lbs)": {
-    ranked: [],
   },
 };
 

@@ -12,6 +12,12 @@ export type WeightClass =
   | "Women's Flyweight (125 lbs)"
   | "Women's Strawweight (115 lbs)";
 
+export type BoutWeightClass =
+  | WeightClass
+  | 'Catch Weight'
+  | "Women's Atomweight (105 lbs)"
+  | 'Open Weight';
+
 export type FighterArchetype =
   | 'Volume Striker'
   | 'Knockout Artist'
@@ -49,7 +55,7 @@ export type DivisionRankStatus =
   | 'Ranked Contender';
 
 export interface DivisionRecordEntry {
-  weightClass: WeightClass;
+  weightClass: BoutWeightClass;
   wins: number;
   losses: number;
   draws: number;
@@ -62,7 +68,7 @@ export interface DivisionRecordEntry {
 export interface PastOpponentRecord {
   boutOrderFromMostRecent?: number; // 1 = Most Recent Fight, 2 = 2nd Most Recent, ..., N = Oldest Fight
   event?: string;
-  weightClass?: WeightClass;
+  weightClass?: BoutWeightClass;
   isTitleBout?: boolean;
   opponentName: string;
   opponentRecordAtFight: string;

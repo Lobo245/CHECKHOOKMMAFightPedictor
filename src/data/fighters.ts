@@ -39,7 +39,6 @@ export const MENS_WEIGHT_CLASSES: WeightClass[] = [
 ];
 
 export const WMMA_WEIGHT_CLASSES: WeightClass[] = [
-  "Women's Featherweight (145 lbs)",
   "Women's Bantamweight (135 lbs)",
   "Women's Flyweight (125 lbs)",
   "Women's Strawweight (115 lbs)",

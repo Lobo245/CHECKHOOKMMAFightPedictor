@@ -1,4 +1,5 @@
 import {
+  BoutWeightClass,
   DivisionRecordEntry,
   FighterProfile,
   PastOpponentRecord,
@@ -7,6 +8,80 @@ import {
 } from '../types/mma';
 import { normalizeFighterNameKey } from './fullUfcRoster';
 import { UFC_STATS_OFFICIAL_MAP } from './ufcStatsOfficial';
+
+export function mapUfcStatsRawWcToWeightClass(
+  rawWc: string | undefined,
+  fallback: WeightClass
+): BoutWeightClass {
+  const w = (rawWc || '').trim();
+  if (!w) return fallback;
+  const map: Record<string, BoutWeightClass> = {
+    Heavyweight: 'Heavyweight (265 lbs)',
+    'Light Heavyweight': 'Light Heavyweight (205 lbs)',
+    Middleweight: 'Middleweight (185 lbs)',
+    Welterweight: 'Welterweight (170 lbs)',
+    Lightweight: 'Lightweight (155 lbs)',
+    Featherweight: 'Featherweight (145 lbs)',
+    Bantamweight: 'Bantamweight (135 lbs)',
+    Flyweight: 'Flyweight (125 lbs)',
+    "Women's Featherweight": "Women's Featherweight (145 lbs)",
+    "Women's Bantamweight": "Women's Bantamweight (135 lbs)",
+    "Women's Flyweight": "Women's Flyweight (125 lbs)",
+    "Women's Strawweight": "Women's Strawweight (115 lbs)",
+    "Women's Atomweight": "Women's Atomweight (105 lbs)",
+    'Catch Weight': 'Catch Weight',
+    'Open Weight': 'Open Weight',
+  };
+  return map[w] ?? fallback;
+}
+
+const VERIFIED_PRE_UFC_OTHER_DIVISIONS: Record<
+  string,
+  Array<{ weightClass: BoutWeightClass; wins: number; losses: number; draws?: number }>
+> = {
+  'kayla harrison': [{ weightClass: "Women's Featherweight (145 lbs)", wins: 16, losses: 1 }],
+  'manel kape': [{ weightClass: 'Bantamweight (135 lbs)', wins: 5, losses: 2 }],
+  'kyoji horiguchi': [
+    { weightClass: 'Flyweight (125 lbs)', wins: 13, losses: 1 },
+    { weightClass: 'Bantamweight (135 lbs)', wins: 11, losses: 2 },
+  ],
+  'movsar evloev': [{ weightClass: 'Bantamweight (135 lbs)', wins: 10, losses: 0 }],
+  'paddy pimblett': [{ weightClass: 'Featherweight (145 lbs)', wins: 8, losses: 2 }],
+  'carlos prates': [{ weightClass: 'Lightweight (155 lbs)', wins: 4, losses: 2 }],
+  'mackenzie dern': [{ weightClass: "Women's Flyweight (125 lbs)", wins: 2, losses: 0 }],
+  'dricus du plessis': [{ weightClass: 'Welterweight (170 lbs)', wins: 9, losses: 1 }],
+  'khamzat chimaev': [{ weightClass: 'Welterweight (170 lbs)', wins: 6, losses: 0 }],
+  'alexander volkanovski': [
+    { weightClass: 'Welterweight (170 lbs)', wins: 1, losses: 1 },
+    { weightClass: 'Featherweight (145 lbs)', wins: 12, losses: 0 },
+  ],
+  'reinier de ridder': [{ weightClass: 'Light Heavyweight (205 lbs)', wins: 4, losses: 1 }],
+  'roman dolidze': [{ weightClass: 'Light Heavyweight (205 lbs)', wins: 6, losses: 0 }],
+  'sean strickland': [{ weightClass: 'Welterweight (170 lbs)', wins: 9, losses: 0 }],
+  'gilbert burns': [{ weightClass: 'Lightweight (155 lbs)', wins: 6, losses: 0 }],
+  'dan hooker': [{ weightClass: 'Lightweight (155 lbs)', wins: 9, losses: 3 }],
+  'valentina shevchenko': [{ weightClass: "Women's Flyweight (125 lbs)", wins: 9, losses: 1 }],
+  'robert whittaker': [{ weightClass: 'Middleweight (185 lbs)', wins: 2, losses: 0 }],
+  'fatima kline': [
+    { weightClass: "Women's Strawweight (115 lbs)", wins: 5, losses: 0 },
+    { weightClass: "Women's Flyweight (125 lbs)", wins: 1, losses: 0 },
+  ],
+  'fatima klein': [
+    { weightClass: "Women's Strawweight (115 lbs)", wins: 5, losses: 0 },
+    { weightClass: "Women's Flyweight (125 lbs)", wins: 1, losses: 0 },
+  ],
+  'norma dumont': [{ weightClass: "Women's Bantamweight (135 lbs)", wins: 2, losses: 0 }],
+  'yana santos': [{ weightClass: "Women's Featherweight (145 lbs)", wins: 4, losses: 1 }],
+  'song yadong': [{ weightClass: 'Bantamweight (135 lbs)', wins: 8, losses: 4 }],
+  'marlon vera': [{ weightClass: 'Featherweight (145 lbs)', wins: 2, losses: 0 }],
+  'benoit saint denis': [{ weightClass: 'Lightweight (155 lbs)', wins: 4, losses: 0 }],
+  'grant dawson': [{ weightClass: 'Lightweight (155 lbs)', wins: 9, losses: 0 }],
+  'amanda lemos': [{ weightClass: "Women's Strawweight (115 lbs)", wins: 4, losses: 0 }],
+  'tracy cortez': [{ weightClass: "Women's Bantamweight (135 lbs)", wins: 1, losses: 0 }],
+  'karol rosa': [{ weightClass: "Women's Featherweight (145 lbs)", wins: 1, losses: 0 }],
+  'ailin perez': [{ weightClass: "Women's Featherweight (145 lbs)", wins: 3, losses: 1 }],
+  'steve garcia': [{ weightClass: 'Bantamweight (135 lbs)', wins: 10, losses: 3 }],
+};
 
 function formatUfcStatsMethod(rawMethod: string): string {
   const trimmed = (rawMethod || '').trim();
@@ -3920,9 +3995,178 @@ export function resolveConsistentFighterCareer(
       ? [`UFC ${resolvedWeightClass.split(' (')[0]} Champion`]
       : []);
 
-  // Build divisionRecords (wins and losses in whichever weightclass separately)
+  // Build divisionRecords directly from UFCStats official bout history when available
+  const hasUfcStatsBouts = Boolean(ufcStats?.bouts && ufcStats.bouts.length > 0);
   let divisionRecords: DivisionRecordEntry[];
-  if (ledger?.divisionRecords && ledger.divisionRecords.length > 0) {
+  if (hasUfcStatsBouts) {
+    const bouts = ufcStats!.bouts;
+    const divAcc = new Map<
+      BoutWeightClass,
+      {
+        wins: number;
+        losses: number;
+        draws: number;
+        noContests: number;
+        dqWins: number;
+        dqLosses: number;
+        firstSeenIdx: number;
+      }
+    >();
+
+    let earliestNonCwWc: BoutWeightClass | null = null;
+    for (let i = bouts.length - 1; i >= 0; i--) {
+      const bw = mapUfcStatsRawWcToWeightClass(bouts[i][15], resolvedWeightClass);
+      if (!earliestNonCwWc && bw !== 'Catch Weight' && bw !== 'Open Weight') {
+        earliestNonCwWc = bw;
+      }
+    }
+    if (!earliestNonCwWc) {
+      earliestNonCwWc = resolvedWeightClass;
+    }
+
+    for (let i = 0; i < bouts.length; i++) {
+      const b = bouts[i];
+      const bw = mapUfcStatsRawWcToWeightClass(b[15], resolvedWeightClass);
+      if (!divAcc.has(bw)) {
+        divAcc.set(bw, {
+          wins: 0,
+          losses: 0,
+          draws: 0,
+          noContests: 0,
+          dqWins: 0,
+          dqLosses: 0,
+          firstSeenIdx: i,
+        });
+      }
+      const st = divAcc.get(bw)!;
+      const isDq = b[12].toUpperCase().includes('DQ');
+      if (b[0] === 'W') {
+        st.wins++;
+        if (isDq) st.dqWins++;
+      } else if (b[0] === 'L') {
+        st.losses++;
+        if (isDq) st.dqLosses++;
+      } else if (b[0] === 'D') {
+        st.draws++;
+      } else {
+        st.noContests++;
+      }
+    }
+
+    let ufcWinsSum = 0;
+    let ufcLossesSum = 0;
+    let ufcDrawsSum = 0;
+    let ufcNcSum = 0;
+    let ufcDqLossesSum = 0;
+    for (const st of divAcc.values()) {
+      ufcWinsSum += st.wins;
+      ufcLossesSum += st.losses;
+      ufcDrawsSum += st.draws;
+      ufcNcSum += st.noContests;
+      ufcDqLossesSum += st.dqLosses;
+    }
+
+    let remWins = Math.max(0, finalRecord.wins - ufcWinsSum);
+    let remLosses = Math.max(0, finalRecord.losses - ufcLossesSum);
+    let remDraws = Math.max(0, finalRecord.draws - ufcDrawsSum);
+    const remNc = Math.max(0, (finalRecord.noContests ?? 0) - ufcNcSum);
+    const remDqLosses = Math.max(0, (finalRecord.disqualificationLosses ?? 0) - ufcDqLossesSum);
+
+    const preUfcSplits =
+      VERIFIED_PRE_UFC_OTHER_DIVISIONS[normKey] ||
+      VERIFIED_PRE_UFC_OTHER_DIVISIONS[canonSelfKey] ||
+      [];
+    for (const sp of preUfcSplits) {
+      const addW = Math.min(remWins, sp.wins);
+      const addL = Math.min(remLosses, sp.losses);
+      const addD = Math.min(remDraws, sp.draws ?? 0);
+      if (addW > 0 || addL > 0 || addD > 0) {
+        if (!divAcc.has(sp.weightClass)) {
+          divAcc.set(sp.weightClass, {
+            wins: 0,
+            losses: 0,
+            draws: 0,
+            noContests: 0,
+            dqWins: 0,
+            dqLosses: 0,
+            firstSeenIdx: bouts.length + 10,
+          });
+        }
+        const st = divAcc.get(sp.weightClass)!;
+        st.wins += addW;
+        st.losses += addL;
+        st.draws += addD;
+        remWins -= addW;
+        remLosses -= addL;
+        remDraws -= addD;
+      }
+    }
+
+    const earliestStats = divAcc.get(earliestNonCwWc);
+    const earliestBoutCount = earliestStats
+      ? earliestStats.wins + earliestStats.losses + earliestStats.draws + earliestStats.noContests
+      : 0;
+    const activeStats = divAcc.get(resolvedWeightClass);
+    const activeBoutCount = activeStats
+      ? activeStats.wins + activeStats.losses + activeStats.draws + activeStats.noContests
+      : 0;
+    const preUfcDefaultWc: BoutWeightClass =
+      earliestNonCwWc !== resolvedWeightClass &&
+      earliestBoutCount <= 1 &&
+      activeBoutCount >= 1
+        ? resolvedWeightClass
+        : earliestNonCwWc;
+
+    if (remWins > 0 || remLosses > 0 || remDraws > 0 || remNc > 0 || remDqLosses > 0) {
+      if (!divAcc.has(preUfcDefaultWc)) {
+        divAcc.set(preUfcDefaultWc, {
+          wins: 0,
+          losses: 0,
+          draws: 0,
+          noContests: 0,
+          dqWins: 0,
+          dqLosses: 0,
+          firstSeenIdx: bouts.length + 5,
+        });
+      }
+      const st = divAcc.get(preUfcDefaultWc)!;
+      st.wins += remWins;
+      st.losses += remLosses;
+      st.draws += remDraws;
+      st.noContests += remNc;
+      st.dqLosses += remDqLosses;
+    }
+
+    const entries = Array.from(divAcc.entries()).map(([wc, st]) => {
+      const dqTotal = st.dqWins + st.dqLosses;
+      return {
+        weightClass: wc,
+        wins: st.wins,
+        losses: st.losses,
+        draws: st.draws,
+        noContests: st.noContests > 0 ? st.noContests : undefined,
+        disqualifications: dqTotal > 0 ? dqTotal : undefined,
+        disqualificationLosses: st.dqLosses > 0 ? st.dqLosses : undefined,
+        isPrimary: wc === resolvedWeightClass,
+        _firstSeenIdx: st.firstSeenIdx,
+      };
+    });
+
+    entries.sort((a, b) => {
+      if (a.isPrimary && !b.isPrimary) return -1;
+      if (!a.isPrimary && b.isPrimary) return 1;
+      const aIsSpecial = a.weightClass === 'Catch Weight' || a.weightClass === 'Open Weight';
+      const bIsSpecial = b.weightClass === 'Catch Weight' || b.weightClass === 'Open Weight';
+      if (aIsSpecial !== bIsSpecial) return aIsSpecial ? 1 : -1;
+      return a._firstSeenIdx - b._firstSeenIdx;
+    });
+
+    if (!entries.some((e) => e.isPrimary) && entries.length > 0) {
+      entries[0].isPrimary = true;
+    }
+
+    divisionRecords = entries.map(({ _firstSeenIdx: _ignored, ...rest }) => rest);
+  } else if (ledger?.divisionRecords && ledger.divisionRecords.length > 0) {
     const currentSumWins = ledger.divisionRecords.reduce((acc, d) => acc + d.wins, 0);
     const currentSumLosses = ledger.divisionRecords.reduce((acc, d) => acc + d.losses, 0);
     const currentSumDraws = ledger.divisionRecords.reduce((acc, d) => acc + d.draws, 0);
@@ -4028,7 +4272,6 @@ export function resolveConsistentFighterCareer(
 
   // Build pastOpponents directly from live UFCStats profile bouts when available
   const pastOpponents: PastOpponentRecord[] = [];
-  const hasUfcStatsBouts = Boolean(ufcStats?.bouts && ufcStats.bouts.length > 0);
   if (hasUfcStatsBouts) {
     const bouts = ufcStats!.bouts;
     for (let i = 0; i < bouts.length; i++) {
@@ -4058,12 +4301,15 @@ export function resolveConsistentFighterCareer(
       const estCtrlSec =
         matchedLedgerBout?.controlTimeSec ??
         Math.min(Math.round(durMin * 45), Math.round(b[6] * 68 + b[8] * 35));
+      const boutWeightClass = b[15]
+        ? mapUfcStatsRawWcToWeightClass(b[15], resolvedWeightClass)
+        : (matchedLedgerBout?.weightClass ?? resolvedWeightClass);
 
       pastOpponents.push({
         boutOrderFromMostRecent: i + 1,
         event: b[11] ? `${b[10]} (${b[11]})` : b[10],
-        weightClass: matchedLedgerBout?.weightClass ?? resolvedWeightClass,
-        isTitleBout: matchedLedgerBout?.isTitleBout ?? (b[13] >= 4 && (i === 0 ? Boolean(raw.belt) : false)),
+        weightClass: boutWeightClass,
+        isTitleBout: Boolean(b[16]) || (matchedLedgerBout?.isTitleBout ?? false),
         opponentName: oppName,
         opponentRecordAtFight:
           matchedLedgerBout?.opponentRecordAtFight ??

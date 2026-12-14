@@ -176,7 +176,7 @@ export const SixteenMetricWorkbench: React.FC<SixteenMetricWorkbenchProps> = ({
             prediction.stylisticDynamic.type === 'striker_vs_striker_omitted'
               ? 'bg-amber-500/10 border-amber-400/50 text-amber-200 shadow-[0_0_12px_rgba(245,158,11,0.15)]'
               : prediction.stylisticDynamic.favoredSide === 'red'
-              ? 'bg-[#ef4444]/10 border-[#ef4444]/50 text-red-200 shadow-[0_0_12px_rgba(239,68,68,0.15)]'
+              ? 'bg-[#ff3e3e]/10 border-[#ff3e3e]/50 text-[#ff3e3e] shadow-[0_0_12px_rgba(255,62,62,0.15)]'
               : 'bg-[#3b82f6]/10 border-[#3b82f6]/50 text-blue-200 shadow-[0_0_12px_rgba(59,130,246,0.15)]'
           }`}
         >
@@ -271,12 +271,12 @@ export const SixteenMetricWorkbench: React.FC<SixteenMetricWorkbenchProps> = ({
                 return (
                   <>
                     {/* Red Corner Previous Fight Telemetry */}
-                    <div className="bg-[#0f1012] border border-[#ef4444]/25 p-3 space-y-2">
+                    <div className="bg-[#0f1012] border border-[#ff3e3e]/25 p-3 space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-[#ef4444] font-bold uppercase text-[11px]">
+                        <span className="text-[#ff3e3e] font-bold uppercase text-[11px]">
                           Red Corner ({redFighter.name}) · Previous Bout
                         </span>
-                        <span className="text-[#ef4444] font-bold text-[11px] bg-[#ef4444]/10 border border-[#ef4444]/30 px-1.5 py-0.5">
+                        <span className="text-[#ff3e3e] font-bold text-[11px] bg-[#ff3e3e]/10 border border-[#ff3e3e]/30 px-1.5 py-0.5">
                           {redQuality}/100 Quality
                         </span>
                       </div>
@@ -350,7 +350,7 @@ export const SixteenMetricWorkbench: React.FC<SixteenMetricWorkbenchProps> = ({
 
                       <div className="h-1 w-full bg-white/5">
                         <div
-                          className="h-full bg-[#ef4444]"
+                          className="h-full bg-[#ff3e3e]"
                           style={{ width: `${Math.max(10, Math.min(100, redQuality))}%` }}
                         />
                       </div>
@@ -448,7 +448,7 @@ export const SixteenMetricWorkbench: React.FC<SixteenMetricWorkbenchProps> = ({
                         <span className="text-[#e2e8f0]/70 uppercase text-[10px] tracking-wide">
                           Previous Opponents Comparative Matrix
                         </span>
-                        <span className={redQuality > blueQuality ? 'text-[#ef4444] font-bold' : redQuality < blueQuality ? 'text-[#3b82f6] font-bold' : 'text-emerald-400 font-bold'}>
+                        <span className={redQuality > blueQuality ? 'text-[#ff3e3e] font-bold' : redQuality < blueQuality ? 'text-[#3b82f6] font-bold' : 'text-emerald-400 font-bold'}>
                           {redQuality > blueQuality
                             ? `${redFighter.name.split(' ').pop()} (+${redQuality - blueQuality} pts)`
                             : redQuality < blueQuality
@@ -459,7 +459,7 @@ export const SixteenMetricWorkbench: React.FC<SixteenMetricWorkbenchProps> = ({
 
                       <div className="grid grid-cols-3 gap-1 pt-1 border-t border-[#e2e8f0]/10 text-[10px] text-[#e2e8f0]/70">
                         <span className="font-semibold text-[#e2e8f0]/40 uppercase">Metric</span>
-                        <span className="text-[#ef4444] font-semibold truncate text-center">{redFighter.name.split(' ').pop()}</span>
+                        <span className="text-[#ff3e3e] font-semibold truncate text-center">{redFighter.name.split(' ').pop()}</span>
                         <span className="text-[#3b82f6] font-semibold truncate text-center">{blueFighter.name.split(' ').pop()}</span>
 
                         <span className="text-[#e2e8f0]/60">Opponent</span>
@@ -467,7 +467,7 @@ export const SixteenMetricWorkbench: React.FC<SixteenMetricWorkbenchProps> = ({
                         <span className="truncate text-center">{bluePrevName}</span>
 
                         <span className="text-[#e2e8f0]/60">Caliber</span>
-                        <span className="truncate text-center text-[#ef4444]">{redCaliberLabel}</span>
+                        <span className="truncate text-center text-[#ff3e3e]">{redCaliberLabel}</span>
                         <span className="truncate text-center text-[#3b82f6]">{blueCaliberLabel}</span>
 
                         <span className="text-[#e2e8f0]/60">Outcome</span>
@@ -576,12 +576,12 @@ export const SixteenMetricWorkbench: React.FC<SixteenMetricWorkbenchProps> = ({
 
                 return (
                   <>
-                    <div className="bg-[#0f1012] border border-[#ef4444]/25 p-3 space-y-2">
+                    <div className="bg-[#0f1012] border border-[#ff3e3e]/25 p-3 space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-[#ef4444] font-bold uppercase text-[11px]">
+                        <span className="text-[#ff3e3e] font-bold uppercase text-[11px]">
                           Red Corner ({redFighter.name}) — Last Decision Win
                         </span>
-                        <span className="text-[#ef4444] font-bold text-[11px] bg-[#ef4444]/10 border border-[#ef4444]/30 px-1.5 py-0.5">
+                        <span className="text-[#ff3e3e] font-bold text-[11px] bg-[#ff3e3e]/10 border border-[#ff3e3e]/30 px-1.5 py-0.5">
                           {redScore}/100 Momentum
                         </span>
                       </div>
@@ -594,7 +594,7 @@ export const SixteenMetricWorkbench: React.FC<SixteenMetricWorkbenchProps> = ({
                           <div key={rItem.round} className="space-y-0.5">
                             <div className="flex items-center justify-between text-[11px]">
                               <span className="text-[#e2e8f0]/80">
-                                Round {rItem.round}: <strong className="text-[#ef4444]">{rItem.momentumScore}/100</strong>
+                                Round {rItem.round}: <strong className="text-[#ff3e3e]">{rItem.momentumScore}/100</strong>
                               </span>
                               <span className="text-[10px] text-[#e2e8f0]/50 truncate max-w-[170px]">
                                 {rItem.summary}
@@ -602,7 +602,7 @@ export const SixteenMetricWorkbench: React.FC<SixteenMetricWorkbenchProps> = ({
                             </div>
                             <div className="h-1.5 w-full bg-white/5">
                               <div
-                                className="h-full bg-[#ef4444]"
+                                className="h-full bg-[#ff3e3e]"
                                 style={{ width: `${Math.max(10, Math.min(100, rItem.momentumScore))}%` }}
                               />
                             </div>
@@ -649,7 +649,7 @@ export const SixteenMetricWorkbench: React.FC<SixteenMetricWorkbenchProps> = ({
                     {/* Comparative Decision Surge Takeaway */}
                     <div className="p-2 bg-[#0f1012] border border-[#e2e8f0]/10 text-[11px] flex items-center justify-between">
                       <span className="text-[#e2e8f0]/60">Decision Round Momentum Edge:</span>
-                      <span className={redScore > blueScore ? 'text-[#ef4444] font-bold' : redScore < blueScore ? 'text-[#3b82f6] font-bold' : 'text-emerald-400 font-bold'}>
+                      <span className={redScore > blueScore ? 'text-[#ff3e3e] font-bold' : redScore < blueScore ? 'text-[#3b82f6] font-bold' : 'text-emerald-400 font-bold'}>
                         {redScore > blueScore
                           ? `${redFighter.name.split(' ').pop()} (+${redScore - blueScore} pts)`
                           : redScore < blueScore
@@ -691,7 +691,7 @@ export const SixteenMetricWorkbench: React.FC<SixteenMetricWorkbenchProps> = ({
                         </span>
                       </div>
                       <div className="text-[11px] font-mono tabular-nums text-[#e2e8f0]/60 flex flex-col gap-0.5">
-                        <span className="text-[#ef4444]">
+                        <span className="text-[#ff3e3e]">
                           Red ({redFighter.name.split(' ').pop()}): {co.redResult} ({co.redSigStrikeDiff >= 0 ? `+${co.redSigStrikeDiff}` : co.redSigStrikeDiff} Str)
                         </span>
                         <span className="text-[#3b82f6]">
@@ -715,7 +715,7 @@ export const SixteenMetricWorkbench: React.FC<SixteenMetricWorkbenchProps> = ({
               </div>
               <div className="flex items-center justify-between text-[#e2e8f0]/80">
                 <span>{redFighter.name}:</span>
-                <span className="text-[#ef4444] font-bold">
+                <span className="text-[#ff3e3e] font-bold">
                   {(redFighter.stats.rankedOpponentsPerUfcFight ?? 0.5).toFixed(2)} ({redFighter.contextual?.rankedOpponentsFacedCount ?? 4}/{redFighter.contextual?.ufcBoutsCount ?? 8} UFC Bouts · {(((redFighter.stats.rankedOpponentsPerUfcFight ?? 0.5) * 100)).toFixed(0)}%)
                 </span>
               </div>
@@ -729,7 +729,7 @@ export const SixteenMetricWorkbench: React.FC<SixteenMetricWorkbenchProps> = ({
                 <span className="text-[#e2e8f0]/50">Ranked Caliber Edge:</span>
                 <span className={
                   (redFighter.stats.rankedOpponentsPerUfcFight ?? 0) > (blueFighter.stats.rankedOpponentsPerUfcFight ?? 0)
-                    ? 'text-[#ef4444] font-bold'
+                    ? 'text-[#ff3e3e] font-bold'
                     : (redFighter.stats.rankedOpponentsPerUfcFight ?? 0) < (blueFighter.stats.rankedOpponentsPerUfcFight ?? 0)
                     ? 'text-[#3b82f6] font-bold'
                     : 'text-emerald-400 font-bold'
@@ -749,7 +749,7 @@ export const SixteenMetricWorkbench: React.FC<SixteenMetricWorkbenchProps> = ({
               </div>
               <div className="flex items-center justify-between text-[#e2e8f0]/80">
                 <span>{redFighter.name}:</span>
-                <span className="text-[#ef4444] font-bold">
+                <span className="text-[#ff3e3e] font-bold">
                   Cuts {(redFighter.stats.totalWeightCutLbs ?? 18).toFixed(1)} lbs · Cage ~{redFighter.contextual?.cageWeightLbs} lbs
                 </span>
               </div>
@@ -774,7 +774,7 @@ export const SixteenMetricWorkbench: React.FC<SixteenMetricWorkbenchProps> = ({
               </div>
               <div className="flex items-center justify-between text-[#e2e8f0]/80">
                 <span>{redFighter.name}:</span>
-                <span className="text-[#ef4444] font-bold">
+                <span className="text-[#ff3e3e] font-bold">
                   {(redFighter.stats.poundForPoundRank ?? 16) <= 15
                     ? `#${Math.round(redFighter.stats.poundForPoundRank ?? 16)} P4P (${getP4pSignificanceScore(redFighter.stats.poundForPoundRank)} Sig. Pts)`
                     : 'Unranked P4P'}
@@ -796,7 +796,7 @@ export const SixteenMetricWorkbench: React.FC<SixteenMetricWorkbenchProps> = ({
       {/* Fighter Gym & Training Camp Comparison Banner */}
       <div className="bg-[#1a1c1e] border border-[#e2e8f0]/10 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="font-bold text-[#ef4444] uppercase">Red Corner:</span>
+          <span className="font-bold text-[#ff3e3e] uppercase">Red Corner:</span>
           <span className="text-[#e2e8f0] font-bold uppercase">{redFighter.name}</span>
           <span className="text-[#e2e8f0]/30">·</span>
           <span className="text-[#e2e8f0]/50 uppercase">Gym:</span>
@@ -865,7 +865,7 @@ export const SixteenMetricWorkbench: React.FC<SixteenMetricWorkbenchProps> = ({
                     ) : isParityEven || edgeScore === 0 ? (
                       <span className="text-emerald-400 font-bold">Even (≤5% / &lt;5pt Parity)</span>
                     ) : edgeScore > 0 ? (
-                      <span className="text-[#ef4444] font-bold">
+                      <span className="text-[#ff3e3e] font-bold">
                         Red +{edgeScore} Edge
                       </span>
                     ) : (
@@ -899,7 +899,7 @@ export const SixteenMetricWorkbench: React.FC<SixteenMetricWorkbenchProps> = ({
                         >
                           {redFighter.name} (Red)
                         </label>
-                        <span className="label-mono text-[#ef4444] font-bold">
+                        <span className="label-mono text-[#ff3e3e] font-bold">
                           {def.formatValue(redVal, scheduledRounds)}
                         </span>
                       </div>
@@ -945,7 +945,7 @@ export const SixteenMetricWorkbench: React.FC<SixteenMetricWorkbenchProps> = ({
                   <div className="pt-1 space-y-1.5">
                     <div className="h-2 w-full bg-white/5 flex">
                       <div
-                        className="bg-[#ef4444]"
+                        className="bg-[#ff3e3e]"
                         style={{ width: `${redBarPct}%` }}
                       />
                       <div

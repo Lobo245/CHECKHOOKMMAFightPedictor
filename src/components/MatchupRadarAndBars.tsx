@@ -114,7 +114,7 @@ export const MatchupRadarAndBars: React.FC<MatchupRadarAndBarsProps> = ({
             </h3>
           </div>
           <div className="flex items-center gap-3 text-xs font-mono tabular-nums uppercase">
-            <span className="text-[#ef4444]">Red</span>
+            <span className="text-[#ff3e3e]">Red</span>
             <span className="text-[#e2e8f0]/30">/</span>
             <span className="text-[#3b82f6]">Blue</span>
           </div>
@@ -179,8 +179,8 @@ export const MatchupRadarAndBars: React.FC<MatchupRadarAndBarsProps> = ({
             {/* Red Corner Polygon */}
             <polygon
               points={getPolygonPoints('red')}
-              fill="rgba(239, 68, 68, 0.24)"
-              stroke="#ef4444"
+              fill="rgba(255, 62, 62, 0.24)"
+              stroke="#ff3e3e"
               strokeWidth="2"
             />
           </svg>
@@ -197,7 +197,7 @@ export const MatchupRadarAndBars: React.FC<MatchupRadarAndBarsProps> = ({
             <div key={cat.label} className="bg-[#1a1c1e] px-2 py-2.5">
               <div className="label-mono mb-1">{cat.label}</div>
               <div className="text-xs font-mono tabular-nums font-bold">
-                <span className="text-[#ef4444]">{cat.r}</span>
+                <span className="text-[#ff3e3e]">{cat.r}</span>
                 <span className="text-[#e2e8f0]/40 mx-1">:</span>
                 <span className="text-[#3b82f6]">{cat.b}</span>
               </div>
@@ -232,14 +232,14 @@ export const MatchupRadarAndBars: React.FC<MatchupRadarAndBarsProps> = ({
                       {row.label} <span className="text-[#e2e8f0]/40">· {row.metricRef}</span>
                     </span>
                     <span className="label-mono">
-                      <span className="text-[#ef4444] font-bold">{row.redVal.toFixed(1)}%</span>
+                      <span className="text-[#ff3e3e] font-bold">{row.redVal.toFixed(1)}%</span>
                       <span className="mx-1.5 text-[#e2e8f0]/30">|</span>
                       <span className="text-[#3b82f6] font-bold">{row.blueVal.toFixed(1)}%</span>
                     </span>
                   </div>
                   <div className="h-3 w-full bg-white/5 flex">
                     <div
-                      className="bg-[#ef4444] h-full transition-all duration-200"
+                      className="bg-[#ff3e3e] h-full transition-all duration-200"
                       style={{ width: `${redShare}%` }}
                     />
                     <div
@@ -265,7 +265,7 @@ export const MatchupRadarAndBars: React.FC<MatchupRadarAndBarsProps> = ({
             <div className="flex items-center justify-between text-xs font-mono tabular-nums border-t border-[#e2e8f0]/10 pt-2">
               <div>
                 <span className="text-[#e2e8f0]/50 block text-[10px] uppercase">{redFighter.name}</span>
-                <span className="text-[#ef4444] font-bold">
+                <span className="text-[#ff3e3e] font-bold">
                   {redFighter.stats.lesserSigStrikesWins} bouts · {prediction.lesserStrikesStealProbabilityRed}% steal
                 </span>
               </div>
@@ -290,7 +290,7 @@ export const MatchupRadarAndBars: React.FC<MatchupRadarAndBarsProps> = ({
                 <span className="text-[#e2e8f0]/80 truncate max-w-[155px]">
                   {redFighter.name} vs {prediction.redPeerComparisons[0]?.peerFighterName}
                 </span>
-                <span className="text-[#ef4444] font-bold">
+                <span className="text-[#ff3e3e] font-bold">
                   {prediction.redPeerComparisons[0]?.similarityToOpponentPct}% sim · {prediction.redPeerComparisons[0]?.historicalOutcome} ({redFighter.stats.vsSimilarStatsWinPct}%)
                 </span>
               </div>

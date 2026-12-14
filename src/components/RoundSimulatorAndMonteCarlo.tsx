@@ -64,28 +64,28 @@ export const RoundSimulatorAndMonteCarlo: React.FC<RoundSimulatorAndMonteCarloPr
                     Round {rp.round} {rp.round >= 4 ? '· Champ' : ''}
                   </td>
                   <td className="py-3 px-3 text-right font-mono tabular-nums">
-                    <span className="text-[#ef4444] font-bold">{rp.redExpectedSigStrikes}</span>
+                    <span className="text-[#ff3e3e] font-bold">{rp.redExpectedSigStrikes}</span>
                     <span className="text-[#e2e8f0]/30 mx-1.5">:</span>
                     <span className="text-[#3b82f6] font-bold">{rp.blueExpectedSigStrikes}</span>
                   </td>
                   <td className="py-3 px-3 text-right font-mono tabular-nums">
-                    <span className="text-[#ef4444]">{rp.redExpectedTakedowns.toFixed(1)}</span>
+                    <span className="text-[#ff3e3e]">{rp.redExpectedTakedowns.toFixed(1)}</span>
                     <span className="text-[#e2e8f0]/30 mx-1.5">:</span>
                     <span className="text-[#3b82f6]">{rp.blueExpectedTakedowns.toFixed(1)}</span>
                   </td>
                   <td className="py-3 px-3 text-right font-mono tabular-nums">
-                    <span className="text-[#ef4444]">{formatSecondsToMMSS(rp.redExpectedControlSec)}</span>
+                    <span className="text-[#ff3e3e]">{formatSecondsToMMSS(rp.redExpectedControlSec)}</span>
                     <span className="text-[#e2e8f0]/30 mx-1.5">:</span>
                     <span className="text-[#3b82f6]">{formatSecondsToMMSS(rp.blueExpectedControlSec)}</span>
                   </td>
                   <td className="py-3 px-3 text-right font-mono tabular-nums">
-                    <span className="text-[#ef4444]">{rp.redWinStoppageProb}%</span>
+                    <span className="text-[#ff3e3e]">{rp.redWinStoppageProb}%</span>
                     <span className="text-[#e2e8f0]/30 mx-1">/</span>
                     <span className="text-[#3b82f6]">{rp.blueWinStoppageProb}%</span>
                   </td>
                   <td className="py-3 px-3 text-right font-mono tabular-nums font-bold">
                     {rp.redRoundWinProb >= rp.blueRoundWinProb ? (
-                      <span className="text-[#ef4444]">Red {rp.redRoundWinProb}%</span>
+                      <span className="text-[#ff3e3e]">Red {rp.redRoundWinProb}%</span>
                     ) : (
                       <span className="text-[#3b82f6]">Blue {rp.blueRoundWinProb}%</span>
                     )}
@@ -115,7 +115,7 @@ export const RoundSimulatorAndMonteCarlo: React.FC<RoundSimulatorAndMonteCarloPr
           <button
             type="button"
             onClick={onResimulateMonteCarlo}
-            className="px-5 py-2.5 text-xs font-display font-extrabold uppercase text-[#0f1012] bg-[#ff3e3e] hover:bg-[#ef4444] transition-colors whitespace-nowrap shrink-0 flex items-center gap-2 cursor-pointer"
+            className="px-5 py-2.5 text-xs font-display font-extrabold uppercase text-[#0f1012] bg-[#ff3e3e] hover:bg-[#ff3e3e]/90 transition-colors whitespace-nowrap shrink-0 flex items-center gap-2 cursor-pointer"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             Re-Run 10,000 Simulations
@@ -126,7 +126,7 @@ export const RoundSimulatorAndMonteCarlo: React.FC<RoundSimulatorAndMonteCarloPr
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[#e2e8f0]/10 border border-[#e2e8f0]/10 my-5">
           <div className="bg-[#0f1012] p-4">
             <div className="label-mono">Red Corner Simulated Wins</div>
-            <div className="text-2xl font-display font-extrabold text-[#ef4444] mt-1">
+            <div className="text-2xl font-display font-extrabold text-[#ff3e3e] mt-1">
               {monteCarlo.redWins.toLocaleString()} <span className="text-xs font-mono text-[#e2e8f0]/50">/ 10,000</span>
             </div>
             <div className="text-[11px] font-mono tabular-nums text-[#e2e8f0]/60 mt-1.5">
@@ -185,7 +185,7 @@ export const RoundSimulatorAndMonteCarlo: React.FC<RoundSimulatorAndMonteCarloPr
                       <span
                         className={
                           bout.winner === 'Red'
-                            ? 'text-[#ef4444] font-bold'
+                            ? 'text-[#ff3e3e] font-bold'
                             : bout.winner === 'Blue'
                             ? 'text-[#3b82f6] font-bold'
                             : 'text-[#ff3e3e] font-bold'
@@ -227,7 +227,7 @@ export const RoundSimulatorAndMonteCarlo: React.FC<RoundSimulatorAndMonteCarloPr
               </p>
 
               <div className="space-y-2.5 pt-1">
-                <div className="text-xs font-mono font-bold text-[#ef4444]">
+                <div className="text-xs font-mono font-bold text-[#ff3e3e]">
                   {redFighter.name} vs Former Opponents Similar to {blueFighter.name} ({redFighter.stats.vsSimilarStatsWinPct}% Perf.)
                 </div>
                 {prediction.redPeerComparisons.map((peer, idx) => (
@@ -276,7 +276,7 @@ export const RoundSimulatorAndMonteCarlo: React.FC<RoundSimulatorAndMonteCarloPr
                 Primary Statistical Keys to Victory
               </div>
               <div className="space-y-1.5 text-xs">
-                <div className="font-mono font-bold text-[#ef4444] uppercase">{redFighter.name} Path to Victory:</div>
+                <div className="font-mono font-bold text-[#ff3e3e] uppercase">{redFighter.name} Path to Victory:</div>
                 {prediction.tacticalKeysRed.map((k, idx) => (
                   <div key={idx} className="text-[#e2e8f0]/80 pl-2">
                     {idx + 1}. {k}

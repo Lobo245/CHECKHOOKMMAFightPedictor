@@ -63,6 +63,8 @@ export const FighterRosterTable: React.FC<FighterRosterTableProps> = ({
         (f.gymLocation && f.gymLocation.toLowerCase().includes(q)) ||
         (f.previousFight?.event && f.previousFight.event.toLowerCase().includes(q)) ||
         (f.previousFight?.opponent && f.previousFight.opponent.toLowerCase().includes(q)) ||
+        (f.divisionRecords &&
+          f.divisionRecords.some((dr) => dr.weightClass.toLowerCase().includes(q))) ||
         (f.pastOpponents &&
           f.pastOpponents.some(
             (p) =>
@@ -85,7 +87,7 @@ export const FighterRosterTable: React.FC<FighterRosterTableProps> = ({
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#e2e8f0]/10">
         <div>
           <div className="label-mono text-[#ff3e3e]">
-            Active UFC Roster · 12 Divisions (Men&apos;s &amp; WMMA)
+            Active UFC Roster · 11 Divisions (Men&apos;s &amp; WMMA)
           </div>
           <h2 className="text-2xl font-display font-extrabold text-[#e2e8f0] uppercase mt-1">
             Active UFC Fighter Database ({activeRoster.length} Active Fighters)
@@ -145,11 +147,11 @@ export const FighterRosterTable: React.FC<FighterRosterTableProps> = ({
                 }`}
               >
                 {wc === 'All'
-                  ? 'All 12 Divisions'
+                  ? 'All 11 Divisions'
                   : wc === 'All Mens'
                   ? "All Men's (8)"
                   : wc === 'All WMMA'
-                  ? 'All WMMA (4)'
+                  ? 'All WMMA (3)'
                   : wc.split(' (')[0]}
               </button>
             ))}
@@ -376,8 +378,8 @@ export const FighterRosterTable: React.FC<FighterRosterTableProps> = ({
                             onClick={() => onSelectRed(fighter)}
                             className={`px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                               isRed
-                                ? 'bg-[#ef4444] text-white font-bold'
-                                : 'bg-[#0f1012] border border-[#e2e8f0]/15 text-[#e2e8f0]/80 hover:border-[#ef4444] hover:text-white'
+                                ? 'bg-[#ff3e3e] text-[#0f1012] font-bold'
+                                : 'bg-[#0f1012] border border-[#e2e8f0]/15 text-[#e2e8f0]/80 hover:border-[#ff3e3e] hover:text-white'
                             }`}
                           >
                             {isRed ? 'Active Red' : 'Set Red'}
@@ -404,6 +406,11 @@ export const FighterRosterTable: React.FC<FighterRosterTableProps> = ({
                               <span className="label-mono text-[#ff3e3e]">
                                 {fighter.name} · {fighter.weightClass} · Career Record: {fighter.record.wins}-{fighter.record.losses}-{fighter.record.draws}
                                 {fighter.record.noContests ? ` (${fighter.record.noContests} NC)` : ''}
+                                {fighter.record.disqualificationLosses
+                                  ? ` (${fighter.record.disqualificationLosses} DQ Loss)`
+                                  : fighter.record.disqualifications
+                                  ? ` (${fighter.record.disqualifications} DQ)`
+                                  : ''}
                               </span>
                               <div className="text-[11px] font-mono text-[#e2e8f0]/60">
                                 Ranked Opponents Fought ÷ Total UFC Fights: <strong className="text-[#ff3e3e]">{(fighter.stats.rankedOpponentsPerUfcFight ?? 0.5).toFixed(2)}</strong> ({fighter.contextual?.rankedOpponentsFacedCount ?? 4}/{fighter.contextual?.ufcBoutsCount ?? 8})
@@ -419,11 +426,16 @@ export const FighterRosterTable: React.FC<FighterRosterTableProps> = ({
                                   {(fighter.divisionRecords || fighter.contextual?.divisionRecords || []).map((dr) => (
                                     <span
                                       key={dr.weightClass}
-                                      className="px-2 py-0.5 bg-[#0f1012] border border-[#e2e8f0]/20 text-[#e2e8f0] font-bold"
+                                      className={`px-2 py-0.5 border font-bold ${
+                                        dr.weightClass === fighter.weightClass
+                                          ? 'bg-[#ff3e3e]/15 border-[#ff3e3e]/50 text-[#ff3e3e]'
+                                          : 'bg-[#0f1012] border-[#e2e8f0]/20 text-[#e2e8f0]'
+                                      }`}
                                     >
                                       {dr.weightClass}: {dr.wins}-{dr.losses}
                                       {dr.draws > 0 ? `-${dr.draws}` : ''}
                                       {dr.noContests ? ` (${dr.noContests} NC)` : ''}
+                                      {dr.disqualificationLosses ? ` (${dr.disqualificationLosses} DQ)` : ''}
                                     </span>
                                   ))}
                                 </div>
@@ -475,14 +487,24 @@ export const FighterRosterTable: React.FC<FighterRosterTableProps> = ({
                                 <strong className="text-[#e2e8f0]">{fighter.gym || 'Elite MMA Camp'}</strong>
                                 {fighter.gymLocation ? ` (${fighter.gymLocation})` : ''}
                               </div>
-                              <a
-                                href={fighter.gymSourceUrl || 'https://www.ultimatefightingstats.com/ufc/fighters'}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="text-cyan-400 hover:text-cyan-300 underline underline-offset-2 text-[10px] flex items-center gap-1"
-                              >
-                                View Fighter Data on UltimateFightingStats.com ↗
-                              </a>
+                              <div className="flex flex-wrap items-center gap-3">
+                                <a
+                                  href={fighter.sourceUrl || 'https://www.ufcstats.com/statistics/fighters'}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="text-emerald-400 hover:text-emerald-300 underline underline-offset-2 text-[10px] flex items-center gap-1"
+                                >
+                                  Official UFCStats.com Record ↗
+                                </a>
+                                <a
+                                  href={fighter.gymSourceUrl || 'https://www.ultimatefightingstats.com/ufc/fighters'}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="text-cyan-400 hover:text-cyan-300 underline underline-offset-2 text-[10px] flex items-center gap-1"
+                                >
+                                  View Fighter Data on UltimateFightingStats.com ↗
+                                </a>
+                              </div>
                             </div>
                           </div>
                         </td>
@@ -511,7 +533,7 @@ export const FighterRosterTable: React.FC<FighterRosterTableProps> = ({
               <button
                 type="button"
                 onClick={() => setVisibleCount(filteredRoster.length)}
-                className="px-3.5 py-1.5 bg-[#ff3e3e] hover:bg-[#ef4444] text-[#0f1012] font-bold uppercase text-[11px] transition-colors cursor-pointer"
+                className="px-3.5 py-1.5 bg-[#ff3e3e] hover:bg-[#ff3e3e]/90 text-[#0f1012] font-bold uppercase text-[11px] transition-colors cursor-pointer"
               >
                 Show All {filteredRoster.length} Fighters
               </button>

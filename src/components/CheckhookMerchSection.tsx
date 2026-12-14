@@ -694,7 +694,7 @@ export const CheckhookMerchSection: React.FC = () => {
               href={STORE_BASE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-8 py-4 bg-[#ff3e3e] hover:bg-[#ef4444] text-[#0f1012] font-display font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 transition-transform hover:scale-[1.02] shadow-xl shadow-[#ff3e3e]/20 cursor-pointer"
+              className="px-8 py-4 bg-[#ff3e3e] hover:bg-[#ff3e3e]/90 text-[#0f1012] font-display font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 transition-transform hover:scale-[1.02] shadow-xl shadow-[#ff3e3e]/20 cursor-pointer"
             >
               <span>VISIT OFFICIAL STORE</span>
               <ExternalLink className="w-4 h-4" />
@@ -885,7 +885,7 @@ export const CheckhookMerchSection: React.FC = () => {
                     href={item.productUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 px-3 py-2 bg-[#ff3e3e] hover:bg-[#ef4444] text-[#0f1012] font-display font-black text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 shadow-md shadow-[#ff3e3e]/20 cursor-pointer"
+                    className="flex-1 px-3 py-2 bg-[#ff3e3e] hover:bg-[#ff3e3e]/90 text-[#0f1012] font-display font-black text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 shadow-md shadow-[#ff3e3e]/20 cursor-pointer"
                   >
                     <span>Buy Official</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -1054,7 +1054,7 @@ export const CheckhookMerchSection: React.FC = () => {
                   href={selectedItem.productUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 sm:flex-none px-6 py-2.5 bg-[#ff3e3e] hover:bg-[#ef4444] text-[#0f1012] font-display font-black text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 shadow-lg shadow-[#ff3e3e]/20 cursor-pointer"
+                  className="flex-1 sm:flex-none px-6 py-2.5 bg-[#ff3e3e] hover:bg-[#ff3e3e]/90 text-[#0f1012] font-display font-black text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 shadow-lg shadow-[#ff3e3e]/20 cursor-pointer"
                 >
                   <span>ORDER ON OFFICIAL STORE</span>
                   <ExternalLink className="w-3.5 h-3.5" />

@@ -95,8 +95,9 @@ export function handleAthletesWeeklySync(req: ApiRequestLike, res: ApiResponseLi
     p4pRank: f.p4pRank,
     imageUrl: f.imageUrl,
     ufcProfileUrl: f.ufcProfileUrl || 'https://www.ufc.com/athletes/all',
-    sourceUrl: 'https://www.ufc.com/rankings',
+    sourceUrl: f.sourceUrl || 'https://www.ufcstats.com/statistics/fighters',
     record: f.record,
+    divisionRecords: f.divisionRecords,
     stats: f.stats,
   }));
 
